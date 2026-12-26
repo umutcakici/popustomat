@@ -7855,10 +7855,11 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       deals: "Akcije", near: "Blizu", basket: "Korpa", tools: "Alati",
       extrasOpen: "Sakrij filtere", extrasClosed: "Filteri",
       h1Deals: "Najpovoljnije danas", h1Online: "Online dostava danas",
-      chains: "Marketi (43)", online: "Online (11)",
+      chains: "Marketi (43)", online: "Online (11)", recepti: "Recepti (44)",
       setTitle: "Izgled i podešavanja", setMode: "Način kupovine", setLang: "Jezik", setTheme: "Tema", setNet: "Visok kontrast", setClose: "Zatvori podešavanja", setBtn: "Podešavanja",
       toolsTitle: "Alati i izveštaji", toolsSub: "Sve opcije na jednom urednom mestu",
       tOnlineH: "Online dostava (11)", tOnlineS: "Wolt Market, Glovo Express, Mister D i kalkulator dostave",
+      tReceptiH: "Popustomat Kuhinja · Recepti (44)", tReceptiS: "Domaći klasici (38) i Balkan na akciji (6) sa stvarnim cenama iz 43 lanca",
       tKarneH: "Nedeljni izveštaj cena", tKarneS: "Poskupljenja, manja pakovanja, pojeftinjenja i opozivi",
       tAracH: "Korpa, kamera barkod i alarmi", tAracS: "Pametna korpa, skener barkoda, provera popusta i alarm",
       tChainsH: "Svi marketi (43)", tChainsS: "Otvorena lista svih trgovinskih lanaca u Srbiji",
@@ -7869,10 +7870,11 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       deals: "Deals", near: "Nearby", basket: "Basket", tools: "Tools",
       extrasOpen: "Hide filters", extrasClosed: "Filters",
       h1Deals: "Lowest prices today", h1Online: "Online deals today",
-      chains: "Stores (43)", online: "Online (11)",
+      chains: "Stores (43)", online: "Online (11)", recepti: "Recipes (44)",
       setTitle: "Display & settings", setMode: "Shopping mode", setLang: "Language", setTheme: "Theme", setNet: "High contrast", setClose: "Close settings", setBtn: "Settings",
       toolsTitle: "Tools & reports", toolsSub: "Every tool organized in one tidy place",
       tOnlineH: "Online delivery (11)", tOnlineS: "Wolt Market, Glovo Express, Mister D & delivery calculator",
+      tReceptiH: "Popustomat Kitchen · Recipes (44)", tReceptiS: "Home classics (38) & Balkan deals (6) with real prices across 43 chains",
       tKarneH: "Weekly price report", tKarneS: "Price hikes, shrinkflation, drops & safety recalls",
       tAracH: "Basket, barcode camera & alerts", tAracS: "Smart basket, scanner, discount check & price alerts",
       tChainsH: "All stores (43)", tChainsS: "Full list of retail chains in Serbia",
@@ -7883,10 +7885,11 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       deals: "Fırsatlar", near: "Yakınım", basket: "Sepet", tools: "Araçlar",
       extrasOpen: "Filtreleri gizle", extrasClosed: "Filtreler",
       h1Deals: "Bugün en ucuzlar", h1Online: "Online fırsatlar",
-      chains: "Marketler (43)", online: "Online (11)",
+      chains: "Marketler (43)", online: "Online (11)", recepti: "Tarifler (44)",
       setTitle: "Görünüm ve ayarlar", setMode: "Alışveriş şekli", setLang: "Dil", setTheme: "Tema", setNet: "Daha net kenarlık", setClose: "Ayarları kapat", setBtn: "Ayarlar",
       toolsTitle: "Araçlar ve raporlar", toolsSub: "Tüm özellikler tek düzenli listede",
       tOnlineH: "Online teslimat (11)", tOnlineS: "Wolt Market, Glovo Express, Mister D ve kurye hesaplayıcı",
+      tReceptiH: "Popustomat Mutfak · Tarifler (44)", tReceptiS: "Ev klasikleri (38) ve Balkan fırsatları (6), 43 zincirin gerçek fiyatlarıyla",
       tKarneH: "Haftalık fiyat raporu", tKarneS: "Zamlar, küçülen paketler, düşüşler ve geri çağırmalar",
       tAracH: "Sepet, kamera barkod ve alarm", tAracS: "Akıllı sepet, tarayıcı, indirim kontrol ve fiyat alarmı",
       tChainsH: "Tüm marketler (43)", tChainsS: "Sırbistan'daki 43 zincir market listesi",
@@ -7897,10 +7900,11 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       deals: "Акции", near: "Рядом", basket: "Корзина", tools: "Инструменты",
       extrasOpen: "Скрыть фильтры", extrasClosed: "Фильтры",
       h1Deals: "Выгоднее всего сегодня", h1Online: "Онлайн-акции сегодня",
-      chains: "Сети (43)", online: "Онлайн (11)",
+      chains: "Сети (43)", online: "Онлайн (11)", recepti: "Рецепты (44)",
       setTitle: "Вид и настройки", setMode: "Режим покупок", setLang: "Язык", setTheme: "Тема", setNet: "Высокий контраст", setClose: "Закрыть настройки", setBtn: "Настройки",
       toolsTitle: "Инструменты и отчёты", toolsSub: "Все функции в одном удобном списке",
       tOnlineH: "Онлайн-доставка (11)", tOnlineS: "Wolt Market, Glovo Express, Mister D и калькулятор доставки",
+      tReceptiH: "Popustomat Кухня · Рецепты (44)", tReceptiS: "Домашняя классика (38) и Балканы по акции (6) с ценами из 43 сетей",
       tKarneH: "Еженедельный отчёт цен", tKarneS: "Подорожания, уменьшение упаковок, скидки и отзывы",
       tAracH: "Корзина, сканер и оповещения", tAracS: "Умная корзина, камера, проверка скидок и алерты",
       tChainsH: "Все сети (43)", tChainsS: "Полный список торговых сетей Сербии",
@@ -7939,6 +7943,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
     }
     setTxt("sade-chains-lbl", d.chains);
     setTxt("sade-online-lbl", d.online);
+    setTxt("sade-recepti-lbl", d.recepti);
     setTxt("sade-set-title", d.setTitle);
     setTxt("sade-set-mode-lbl", d.setMode);
     setTxt("sade-set-lang-lbl", d.setLang);
@@ -7948,6 +7953,8 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
     setTxt("sade-tools-sub", d.toolsSub);
     setTxt("sade-t-online-h", d.tOnlineH);
     setTxt("sade-t-online-s", d.tOnlineS);
+    setTxt("sade-t-recepti-h", d.tReceptiH);
+    setTxt("sade-t-recepti-s", d.tReceptiS);
     setTxt("sade-t-karne-h", d.tKarneH);
     setTxt("sade-t-karne-s", d.tKarneS);
     setTxt("sade-t-arac-h", d.tAracH);
