@@ -17,10 +17,11 @@ html[data-theme="light"] {
   /* Kinetik Porselen tokens (DESIGN.md §2) */
   --p-bg: #F3F1EB;
   --p-surface: #FFFFFF;
-  --p-soft: #F3F1EB;
+  --p-soft: #F7F5F0;
   --p-ink: #111111;
   --p-muted: #524E45;
-  --p-line: #E0DCD1;
+  --p-line: #DFDBD0;
+  --p-line-strong: #C6C0B0;
   --p-scrim: rgba(17, 17, 17, 0.42);
 
   --red-solid: #B91C1C;
@@ -39,7 +40,7 @@ html[data-theme="light"] {
   --green-on-solid: #FFFFFF;
   --green-tint: #ECFDF5;
   --green-ink: #14532D;
-  --green-line: #BBE5CC;
+  --green-line: #B7E4C7;
 
   --info-solid: #1F1F1D;
   --info-on-solid: #FFFFFF;
@@ -135,25 +136,26 @@ html[data-theme="dark"] {
   --p-ink: #F5F5F2;
   --p-muted: #B6B6BE;
   --p-line: #32363D;
+  --p-line-strong: #464B55;
   --p-scrim: rgba(10, 12, 18, 0.60);
 
   --red-solid: #DC2626;
-  --red-on-solid: #FFFFFF;
+  --red-on-solid: #F5F5F2;
   --red-tint: #35181A;
   --red-ink: #FCA5A5;
-  --red-line: #6E2B2F;
+  --red-line: #64262A;
 
   --amber-solid: #F59E0B;
-  --amber-on-solid: #111111;
+  --amber-on-solid: #111214;
   --amber-tint: #2F230E;
   --amber-ink: #FDE68A;
-  --amber-line: #6B4D18;
+  --amber-line: #614718;
 
   --green-solid: #22C55E;
   --green-on-solid: #111214;
   --green-tint: #132C1F;
   --green-ink: #86EFAC;
-  --green-line: #23583B;
+  --green-line: #215338;
 
   --info-solid: #ECECE6;
   --info-on-solid: #111214;
@@ -3837,14 +3839,37 @@ html[data-ikon-mod="net"] .online-search-all-btn {
 .sade-top-actions {
   margin-left: auto;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.topbar-recepti-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1px solid var(--p-line);
+  background: var(--p-soft);
+  color: var(--p-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.topbar-recepti-btn:hover {
+  border-color: var(--p-ink);
 }
 .sade-settings-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--card-border);
-  background: var(--surface);
-  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--p-line);
+  background: var(--p-surface);
+  color: var(--p-ink);
   display: inline-grid;
   place-items: center;
   cursor: pointer;
@@ -3954,6 +3979,42 @@ html[data-sade-view="deals"][data-sade-extras="closed"][data-market-mode="sube"]
 html[data-sade-view="deals"][data-sade-extras="closed"][data-market-mode="sube"] #food-picks,
 html[data-sade-view="deals"][data-sade-extras="closed"][data-market-mode="sube"] #stories-sec {
   display: none !important;
+}
+@media (max-width: 767px) {
+  html[data-sade-view="deals"] .sade-page-h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  html[data-sade-view="deals"][data-sade-extras="closed"][data-market-mode="sube"] #cat-chips-sec,
+  html[data-sade-view="deals"][data-sade-extras="closed"] #grid-sec > .sec-head {
+    display: none !important;
+  }
+  html[data-sade-view="deals"] .main-wrap {
+    padding-top: 6px;
+  }
+  html[data-sade-view="deals"] .sade-deals-bar {
+    padding: 0 0 6px;
+    margin-bottom: 0;
+  }
+  html[data-sade-view="deals"] .sade-mini-pill {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    border-radius: 11px;
+  }
+  html[data-sade-view="deals"] .nutr-filter-sec {
+    margin: 2px 0 6px;
+  }
+  html[data-sade-view="deals"] .pm-scope-bar {
+    margin: 0 0 6px;
+  }
 }
 html[data-sade-view="deals"][data-market-mode="online"] #bomba-sec,
 html[data-sade-view="deals"][data-market-mode="online"] #food-picks {
@@ -4274,7 +4335,7 @@ html[data-theme="contrast"] .deal-card.k1-card {
   height: 92px;
   width: 100%;
   border-radius: var(--r-media);
-  background: #FFFFFF;
+  background: var(--p-soft);
   border: 1px solid var(--p-line);
   position: relative;
   display: flex;
@@ -4282,6 +4343,23 @@ html[data-theme="contrast"] .deal-card.k1-card {
   justify-content: center;
   padding: 6px;
   overflow: hidden;
+}
+.k1-media.has-photo {
+  background: #FFFFFF;
+}
+html[data-theme="dark"] .k1-media:not(.has-photo) {
+  background: #25282D;
+  border-color: #32363D;
+}
+html[data-theme="dark"] .k1-media:not(.has-photo) .k-dot.corner {
+  box-shadow: 0 0 0 2px #25282D;
+}
+html[data-theme="dark"] .k1-media.has-photo {
+  background: #F7F5F0;
+  border-color: #32363D;
+}
+html[data-theme="dark"] .k1-media.has-photo .k-dot.corner {
+  box-shadow: 0 0 0 2px #F7F5F0;
 }
 .k1-media img.k1-photo {
   max-width: 100%;
@@ -4620,11 +4698,12 @@ dialog#wiki-drawer::backdrop {
   flex-shrink: 0;
 }
 .wiki-close {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: var(--r-pill);
+  position: relative;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 11px;
   border: 1px solid var(--p-line);
   background: var(--p-soft);
   color: var(--p-ink);
@@ -4632,6 +4711,11 @@ dialog#wiki-drawer::backdrop {
   place-items: center;
   padding: 0;
   cursor: pointer;
+}
+.wiki-close::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
 }
 .wiki-close:active {
   transform: scale(0.95);
@@ -4910,10 +4994,37 @@ dialog#wiki-drawer::backdrop {
   display: grid;
   gap: 6px;
 }
+.wiki-src-details {
+  border-top: 1px solid var(--p-line);
+  padding-top: 4px;
+}
+.wiki-src-details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--p-ink);
+  cursor: pointer;
+}
+.wiki-src-details summary::-webkit-details-marker {
+  display: none;
+}
+.wiki-src-details summary::after {
+  content: "▾";
+  color: var(--p-muted);
+  font-size: 13px;
+}
+.wiki-src-details[open] summary::after {
+  content: "▴";
+}
 .wiki-src-inline {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
+  padding: 2px 0 6px;
 }
 .wiki-src-inline a {
   color: var(--p-muted);

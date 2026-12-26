@@ -27,6 +27,14 @@
       var t = "";
       try {
         t = localStorage.getItem("popustomat_gorunum") || "";
+        if (!t) {
+          var kt = localStorage.getItem("popustomat_kuhinja_theme") || "";
+          if (kt === "light" || kt === "dark" || kt === "contrast") {
+            t = kt;
+            localStorage.setItem("popustomat_gorunum", kt);
+            localStorage.removeItem("popustomat_kuhinja_theme");
+          }
+        }
         if (t === "raf") t = "kagit";
         else if (t === "crna" || t === "grafit") t = "dark";
       } catch (e) { t = ""; }
@@ -113,6 +121,10 @@
       </nav>
 
       <div class="topbar-controls sade-top-actions">
+        <a class="topbar-recepti-btn" href="./recepti/" id="topbar-recepti-btn">
+          <svg width="14" height="14" aria-hidden="true"><use href="#i-book"/></svg>
+          <span id="topbar-recepti-lbl">Kuhinja (44)</span>
+        </a>
         <button type="button" class="sade-settings-btn" id="sade-settings-btn" aria-label="Podešavanja" aria-haspopup="dialog" aria-expanded="false" aria-controls="sade-settings-modal">
           <svg width="18" height="18" aria-hidden="true"><use href="#i-sliders"/></svg>
         </button>

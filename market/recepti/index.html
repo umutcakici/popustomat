@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FFFFFF" id="meta-theme-color">
+  <meta name="theme-color" content="#F3F1EB" id="meta-theme-color">
   <title>Popustomat Kuhinja | Recepti i stvarne cene u 43 lanca</title>
   <link rel="canonical" href="https://popustomat.com/market/recepti/">
   <meta name="description" content="Nezavisni recepti i poređenje stvarnih cena namirnica u 43 trgovinska lanca u Srbiji (data.gov.rs). Domaći klasici i nedeljni Balkan na akciji.">
@@ -31,12 +31,16 @@
       var qTheme = (params.get('theme') || '').toLowerCase();
       var savedTheme = '';
       try {
-        savedTheme = localStorage.getItem('popustomat_kuhinja_theme') || '';
-        if (!savedTheme) {
-          var mTheme = localStorage.getItem('popustomat_gorunum') || '';
-          if (mTheme === 'dark' || mTheme === 'crna' || mTheme === 'grafit') savedTheme = 'dark';
-          else if (mTheme === 'contrast') savedTheme = 'contrast';
+        var mTheme = localStorage.getItem('popustomat_gorunum') || '';
+        var legacyK = localStorage.getItem('popustomat_kuhinja_theme') || '';
+        if (!mTheme && legacyK) {
+          mTheme = legacyK;
+          localStorage.setItem('popustomat_gorunum', legacyK === 'contrast' ? 'contrast' : (legacyK === 'dark' ? 'dark' : 'light'));
+          localStorage.removeItem('popustomat_kuhinja_theme');
         }
+        if (mTheme === 'dark' || mTheme === 'crna' || mTheme === 'grafit') savedTheme = 'dark';
+        else if (mTheme === 'contrast' || localStorage.getItem('popustomat_daha_net') === '1') savedTheme = 'contrast';
+        else if (mTheme) savedTheme = 'light';
       } catch (e) {}
       var theme = (qTheme === 'light' || qTheme === 'dark' || qTheme === 'contrast')
         ? qTheme
@@ -45,7 +49,7 @@
       var cs = document.querySelector('meta[name="color-scheme"]');
       if (cs) cs.setAttribute('content', theme === 'dark' ? 'dark' : 'light');
       var mt = document.getElementById('meta-theme-color');
-      if (mt) mt.setAttribute('content', theme === 'dark' ? '#121519' : '#FFFFFF');
+      if (mt) mt.setAttribute('content', theme === 'dark' ? '#111214' : (theme === 'contrast' ? '#FFFFFF' : '#F3F1EB'));
 
       var qLang = (params.get('lang') || '').toLowerCase();
       var savedLang = '';
@@ -74,7 +78,7 @@
         <a href="#svi-recepti" class="nav-link" data-go-home data-anchor="svi-recepti">Svi recepti</a>
       </nav>
       <div class="header-actions">
-        <a id="market-link-el" href="../" class="nav-link">Market</a>
+        <a id="market-link-el" href="../" class="nav-link market-back-link">← Market</a>
         <a href="../araclar.html" class="basket-btn" data-basket-open>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
           <span id="basket-label-el">Korpa</span> <span data-basket-count></span>

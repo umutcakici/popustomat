@@ -1726,7 +1726,10 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
     if (meta && THEME_META[t]) meta.setAttribute("content", THEME_META[t]);
     var cs = document.querySelector('meta[name="color-scheme"]');
     if (cs) cs.setAttribute("content", t === "dark" ? "dark" : "light");
-    try { localStorage.setItem("popustomat_gorunum", t); } catch (e) { /* ignore */ }
+    try {
+      localStorage.setItem("popustomat_gorunum", t);
+      localStorage.removeItem("popustomat_kuhinja_theme");
+    } catch (e) { /* ignore */ }
     var btns = document.querySelectorAll("[data-theme-pick]");
     for (var i = 0; i < btns.length; i++) {
       var active = btns[i].getAttribute("data-theme-pick") === t;
@@ -2249,6 +2252,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       news_title: "Proverene vesti",
       gen_news_summary: "Zvanična obaveštenja",
       updated_lbl: "Ažurirano",
+      sources_summary: "{n} zvaničnih izvora",
       disclaimer: "Informativnog je karaktera; pre kupovine proverite etiketu proizvoda.",
       sig_recall: "EU opoziv",
       sig_zam: "Poskupelo",
@@ -2329,6 +2333,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       news_title: "Verified notices",
       gen_news_summary: "Official notices",
       updated_lbl: "Updated",
+      sources_summary: "{n} official sources",
       disclaimer: "For information only; check the product label before buying.",
       sig_recall: "EU Recall",
       sig_zam: "Hike",
@@ -2409,6 +2414,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       news_title: "Doğrulanmış duyurular",
       gen_news_summary: "Resmî duyurular",
       updated_lbl: "Güncelleme",
+      sources_summary: "{n} Resmî Kaynak",
       disclaimer: "Bilgi amaçlıdır; alım öncesi ürün etiketini kontrol et.",
       sig_recall: "AB Geri Çağırma",
       sig_zam: "Zam",
@@ -2489,6 +2495,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       news_title: "Проверенные уведомления",
       gen_news_summary: "Официальные уведомления",
       updated_lbl: "Обновлено",
+      sources_summary: "{n} офиц. источников",
       disclaimer: "Носит справочный характер; проверяйте этикетку перед покупкой.",
       sig_recall: "Отзыв ЕС",
       sig_zam: "Рост",
@@ -3720,7 +3727,10 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
         }));
       }
       if (srcAnchors.length) {
-        footKids.push(h("div", { class: "wiki-src-inline" }, srcAnchors));
+        footKids.push(h("details", { class: "wiki-src-details" }, [
+          h("summary", { text: wikiT("sources_summary", { n: srcAnchors.length }) }),
+          h("div", { class: "wiki-src-inline" }, srcAnchors)
+        ]));
       }
     }
     var updDate = (wikiUyariData && wikiUyariData.uretim) ? fmtDate(wikiUyariData.uretim).replace(/\.+$/, "") : "";
@@ -7855,7 +7865,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       deals: "Akcije", near: "Blizu", basket: "Korpa", tools: "Alati",
       extrasOpen: "Sakrij filtere", extrasClosed: "Filteri",
       h1Deals: "Najpovoljnije danas", h1Online: "Online dostava danas",
-      chains: "Marketi (43)", online: "Online (11)", recepti: "Recepti (44)",
+      chains: "Marketi (43)", online: "Online (11)", recepti: "Recepti (44)", topRecepti: "Kuhinja (44)",
       setTitle: "Izgled i podešavanja", setMode: "Način kupovine", setLang: "Jezik", setTheme: "Tema", setNet: "Visok kontrast", setClose: "Zatvori podešavanja", setBtn: "Podešavanja",
       toolsTitle: "Alati i izveštaji", toolsSub: "Sve opcije na jednom urednom mestu",
       tOnlineH: "Online dostava (11)", tOnlineS: "Wolt Market, Glovo Express, Mister D i kalkulator dostave",
@@ -7870,7 +7880,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       deals: "Deals", near: "Nearby", basket: "Basket", tools: "Tools",
       extrasOpen: "Hide filters", extrasClosed: "Filters",
       h1Deals: "Lowest prices today", h1Online: "Online deals today",
-      chains: "Stores (43)", online: "Online (11)", recepti: "Recipes (44)",
+      chains: "Stores (43)", online: "Online (11)", recepti: "Recipes (44)", topRecepti: "Kitchen (44)",
       setTitle: "Display & settings", setMode: "Shopping mode", setLang: "Language", setTheme: "Theme", setNet: "High contrast", setClose: "Close settings", setBtn: "Settings",
       toolsTitle: "Tools & reports", toolsSub: "Every tool organized in one tidy place",
       tOnlineH: "Online delivery (11)", tOnlineS: "Wolt Market, Glovo Express, Mister D & delivery calculator",
@@ -7885,7 +7895,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       deals: "Fırsatlar", near: "Yakınım", basket: "Sepet", tools: "Araçlar",
       extrasOpen: "Filtreleri gizle", extrasClosed: "Filtreler",
       h1Deals: "Bugün en ucuzlar", h1Online: "Online fırsatlar",
-      chains: "Marketler (43)", online: "Online (11)", recepti: "Tarifler (44)",
+      chains: "Marketler (43)", online: "Online (11)", recepti: "Tarifler (44)", topRecepti: "Mutfak (44)",
       setTitle: "Görünüm ve ayarlar", setMode: "Alışveriş şekli", setLang: "Dil", setTheme: "Tema", setNet: "Daha net kenarlık", setClose: "Ayarları kapat", setBtn: "Ayarlar",
       toolsTitle: "Araçlar ve raporlar", toolsSub: "Tüm özellikler tek düzenli listede",
       tOnlineH: "Online teslimat (11)", tOnlineS: "Wolt Market, Glovo Express, Mister D ve kurye hesaplayıcı",
@@ -7900,7 +7910,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
       deals: "Акции", near: "Рядом", basket: "Корзина", tools: "Инструменты",
       extrasOpen: "Скрыть фильтры", extrasClosed: "Фильтры",
       h1Deals: "Выгоднее всего сегодня", h1Online: "Онлайн-акции сегодня",
-      chains: "Сети (43)", online: "Онлайн (11)", recepti: "Рецепты (44)",
+      chains: "Сети (43)", online: "Онлайн (11)", recepti: "Рецепты (44)", topRecepti: "Кухня (44)",
       setTitle: "Вид и настройки", setMode: "Режим покупок", setLang: "Язык", setTheme: "Тема", setNet: "Высокий контраст", setClose: "Закрыть настройки", setBtn: "Настройки",
       toolsTitle: "Инструменты и отчёты", toolsSub: "Все функции в одном удобном списке",
       tOnlineH: "Онлайн-доставка (11)", tOnlineS: "Wolt Market, Glovo Express, Mister D и калькулятор доставки",
@@ -7944,6 +7954,7 @@ window.foodData={"5997347544166": {"ean": "5997347544166", "ad": "SUNCOKRET U LJ
     setTxt("sade-chains-lbl", d.chains);
     setTxt("sade-online-lbl", d.online);
     setTxt("sade-recepti-lbl", d.recepti);
+    setTxt("topbar-recepti-lbl", d.topRecepti || d.recepti);
     setTxt("sade-set-title", d.setTitle);
     setTxt("sade-set-mode-lbl", d.setMode);
     setTxt("sade-set-lang-lbl", d.setLang);

@@ -8,7 +8,8 @@
   const DATA_URL = '../recepti.json';
   const I18N_URL = './i18n_4dil.json';
   const BASKET_STORAGE_NAME = 'popustomat_basket_v1';
-  const THEME_STORAGE_NAME = 'popustomat_kuhinja_theme';
+  const THEME_STORAGE_NAME = 'popustomat_gorunum';
+  const LEGACY_THEME_STORAGE_NAME = 'popustomat_kuhinja_theme';
   const LANG_STORAGE_NAME = 'popustomat_dil';
   const SITE_ORIGIN = 'https://popustomat.com/market/recepti/';
 
@@ -290,8 +291,12 @@
     const cs = document.querySelector('meta[name="color-scheme"]');
     if (cs) cs.setAttribute('content', valid === 'dark' ? 'dark' : 'light');
     const mt = document.getElementById('meta-theme-color');
-    if (mt) mt.setAttribute('content', valid === 'dark' ? '#121519' : '#FFFFFF');
-    try { localStorage.setItem(THEME_STORAGE_NAME, valid); } catch (_) {}
+    if (mt) mt.setAttribute('content', valid === 'dark' ? '#111214' : (valid === 'contrast' ? '#FFFFFF' : '#F3F1EB'));
+    try {
+      localStorage.setItem(THEME_STORAGE_NAME, valid);
+      localStorage.setItem('popustomat_daha_net', valid === 'contrast' ? '1' : '0');
+      localStorage.removeItem(LEGACY_THEME_STORAGE_NAME);
+    } catch (_) {}
     document.querySelectorAll('[data-set-theme]').forEach((btn) => {
       const active = btn.getAttribute('data-set-theme') === valid;
       btn.classList.toggle('is-active', active);
@@ -309,7 +314,7 @@
     set('skip-link-el', t('skip'));
     set('brand-name-el', bName);
     set('brand-sub-el', t('brand_sub'));
-    set('market-link-el', t('nav_market'));
+    set('market-link-el', '← ' + t('nav_market'));
     set('basket-label-el', t('nav_basket'));
     set('tab-classic-lbl', t('tab_classic'));
     set('tab-balkan-lbl', t('tab_balkan'));
@@ -379,12 +384,16 @@
     const qTheme = (params.get('theme') || '').toLowerCase();
     const savedTheme = (() => {
       try {
-        const own = localStorage.getItem(THEME_STORAGE_NAME);
-        if (own) return own;
-        const m = localStorage.getItem('popustomat_gorunum') || '';
+        let m = localStorage.getItem(THEME_STORAGE_NAME) || '';
+        const legacy = localStorage.getItem(LEGACY_THEME_STORAGE_NAME) || '';
+        if (!m && legacy) {
+          m = legacy;
+          localStorage.setItem(THEME_STORAGE_NAME, legacy);
+          localStorage.removeItem(LEGACY_THEME_STORAGE_NAME);
+        }
         if (m === 'dark' || m === 'crna' || m === 'grafit') return 'dark';
-        if (m === 'contrast') return 'contrast';
-        return '';
+        if (m === 'contrast' || localStorage.getItem('popustomat_daha_net') === '1') return 'contrast';
+        return m ? 'light' : '';
       } catch (_) { return ''; }
     })();
     applyTheme(qTheme || savedTheme || 'light');
@@ -827,6 +836,19 @@
     `;
   }
 
+  function portionChoices(base) {
+    const b = Math.max(2, Number(base) || 6);
+    const half = Math.max(1, Math.round(b / 2));
+    const dbl = b * 2;
+    return [half, b, dbl].filter((v, i, a) => a.indexOf(v) === i);
+  }
+
+  function safeReadMin(r) {
+    const raw = Number(r && r.editorial && r.editorial.read_min);
+    if (Number.isFinite(raw) && raw > 0) return raw;
+    return Math.max(2, Math.round((Number(r && r.vreme_min) || 30) / 20));
+  }
+
   function renderArticle() {
     const r = locClassic(BY_SLUG[state.slug] || BY_SLUG['sarma'] || DATA.tarifler[0]);
     if (!state.portions) state.portions = r.porcija;
@@ -834,6 +856,9 @@
     const top = (r.najjeftinija_3_lanca || [])[0];
     const similar = getSimilar(r);
     const minU = MIN_UNIT[state.lang] || 'min';
+    const porU = POR_SHORT[state.lang] || 'por.';
+    const choices = portionChoices(r.porcija);
+    const readMin = safeReadMin(r);
     document.title = r.naziv + ' — ' + (BRAND_NAME[state.lang] || BRAND_NAME.sr);
     updateJsonLd(r, false);
     const captionText = r.photo.caption || t('fallback_caption', { name: r.naziv });
@@ -845,7 +870,7 @@
         </div>
         <div class="article-grid">
           <div>
-            <p class="art-kicker">${esc(catLabel(r.kategorija))}${r.posno ? ' · ' + esc(t('f_posno')) : ''} · ${esc(t('read_min', { n: r.editorial.read_min }))}</p>
+            <p class="art-kicker">${esc(catLabel(r.kategorija))}${r.posno ? ' · ' + esc(t('f_posno')) : ''} · <span class="num">${r.vreme_min}&nbsp;${esc(minU)}</span> · <span class="num">${state.portions}&nbsp;${esc(porU)}</span> · ${esc(t('read_min', { n: readMin }))}</p>
             <h1 id="main-heading" tabindex="-1" class="article-h1">${esc(r.editorial.headline)}</h1>
             <p class="article-dek">${esc(r.editorial.dek)}</p>
             <div class="byline">
@@ -858,12 +883,20 @@
               <figcaption class="photo-caption">${esc(captionText)}</figcaption>
             </figure>
 
-            <div class="mobile-cost-bar">
-              <div>
-                <strong class="num">${fmtRsd(r.cena_ukupno_min * ratio)}</strong>
-                <span> · ${esc(top ? top.naziv : '')} · ${esc(t('save_short'))} ${fmtRsd(r.usteda_max)}</span>
+            <div class="live-portion-strip" aria-label="${esc(t('portions'))}">
+              <div class="lp-top">
+                <div class="lp-seg" role="group" aria-label="${esc(t('portions'))}">
+                  ${choices.map((v) => `<button type="button" class="lp-btn num${state.portions === v ? ' is-active' : ''}" data-set-portions="${v}" aria-pressed="${state.portions === v}">${v}&nbsp;${esc(porU)}</button>`).join('')}
+                </div>
+                <span class="lp-save-pill num">${esc(t('save_short'))} ${fmtRsd(r.usteda_max * ratio)}</span>
               </div>
-              <a href="#cene-43-lanca" class="mobile-cost-jump">${esc(t('mobile_jump_43'))}</a>
+              <div class="lp-cost-row">
+                <div class="lp-cost-main">
+                  <strong class="num">${fmtRsd(r.cena_ukupno_min * ratio)}</strong>
+                  <span class="lp-cost-sub num">${fmtRsd(r.cena_porcija_min)} ${esc(t('per_portion'))} · ${esc(top ? top.naziv : '')}</span>
+                </div>
+                <a href="#cene-43-lanca" class="mobile-cost-jump">${esc(t('mobile_jump_43'))}</a>
+              </div>
             </div>
 
             <div class="facts-strip">
@@ -890,7 +923,7 @@
               <h2>${esc(t('ing_heading'))}</h2>
               <div class="scaler" role="group" aria-label="${esc(t('portions'))}">
                 <span class="scaler-lbl">${esc(t('portions_lbl'))}</span>
-                ${[Math.max(2, r.porcija - 2), r.porcija, r.porcija + 2].filter((v, i, a) => a.indexOf(v) === i).map((v) => `<button type="button" class="scale-btn num${state.portions === v ? ' is-active' : ''}" data-set-portions="${v}" aria-pressed="${state.portions === v}">${v}</button>`).join('')}
+                ${choices.map((v) => `<button type="button" class="scale-btn num${state.portions === v ? ' is-active' : ''}" data-set-portions="${v}" aria-pressed="${state.portions === v}">${v}</button>`).join('')}
               </div>
             </div>
             <ul class="ing-list">
@@ -1188,6 +1221,9 @@
     const ratio = state.portions / r.porcija;
     const similar = (BALKAN.tarifler || []).filter((x) => x.slug !== r.slug).slice(0, 3).map(locBalkan);
     const minU = MIN_UNIT[state.lang] || 'min';
+    const porU = POR_SHORT[state.lang] || 'por.';
+    const choices = portionChoices(r.porcija);
+    const readMin = safeReadMin(r);
     document.title = `${r.naziv} (${r.zemlja_label || countryLabel(r.zemlja)}) — ${BRAND_NAME[state.lang] || BRAND_NAME.sr}`;
     updateJsonLd(r, true);
     return `
@@ -1198,7 +1234,7 @@
         </div>
         <div class="article-grid">
           <div>
-            <p class="art-kicker">${esc(r.zemlja_label || countryLabel(r.zemlja))} · ${esc(r.regija)} · ${r.toplam_malzeme} ${esc(t('ings_word'))} · ${esc(t('read_min', { n: r.editorial.read_min }))}</p>
+            <p class="art-kicker">${esc(r.zemlja_label || countryLabel(r.zemlja))} · ${esc(r.regija)} · <span class="num">${r.vreme_min}&nbsp;${esc(minU)}</span> · <span class="num">${state.portions}&nbsp;${esc(porU)}</span> · ${esc(t('read_min', { n: readMin }))}</p>
             <h1 id="main-heading" tabindex="-1" class="article-h1">${esc(r.editorial.headline)}</h1>
             <p class="article-dek">${esc(r.editorial.dek)}</p>
             <div class="byline">
@@ -1211,12 +1247,20 @@
               <figcaption class="photo-caption">${esc(r.photo.caption)}</figcaption>
             </figure>
 
-            <div class="mobile-cost-bar">
-              <div>
-                <strong class="num">${fmtRsd(r.cena_akcija_ukupno * ratio)}</strong>
-                <span> · ${esc(t('save_short'))} ${fmtRsd(r.usteda_akcija_ukupno * ratio)} · ${r.akcija_stavki_broj}/${r.toplam_malzeme} ${esc(t('on_promo_lbl').toLowerCase())}</span>
+            <div class="live-portion-strip" aria-label="${esc(t('portions'))}">
+              <div class="lp-top">
+                <div class="lp-seg" role="group" aria-label="${esc(t('portions'))}">
+                  ${choices.map((v) => `<button type="button" class="lp-btn num${state.portions === v ? ' is-active' : ''}" data-set-portions="${v}" aria-pressed="${state.portions === v}">${v}&nbsp;${esc(porU)}</button>`).join('')}
+                </div>
+                <span class="lp-save-pill num">${esc(t('save_short'))} ${fmtRsd(r.usteda_akcija_ukupno * ratio)}</span>
               </div>
-              <a href="#akcijski-obracun" class="mobile-cost-jump">${esc(t('mobile_jump_deals'))}</a>
+              <div class="lp-cost-row">
+                <div class="lp-cost-main">
+                  <strong class="num">${fmtRsd(r.cena_akcija_ukupno * ratio)}</strong>
+                  <span class="lp-cost-sub num">${fmtRsd(r.cena_porcija_akcija)} ${esc(t('per_portion'))} · ${r.akcija_stavki_broj}/${r.toplam_malzeme} ${esc(t('on_promo_lbl').toLowerCase())}</span>
+                </div>
+                <a href="#akcijski-obracun" class="mobile-cost-jump">${esc(t('mobile_jump_deals'))}</a>
+              </div>
             </div>
 
             <div class="facts-strip">
@@ -1241,7 +1285,7 @@
               <h2>${esc(t('balkan_ing_heading'))} (${r.toplam_malzeme})</h2>
               <div class="scaler" role="group" aria-label="${esc(t('portions'))}">
                 <span class="scaler-lbl">${esc(t('portions_lbl'))}</span>
-                ${[Math.max(2, r.porcija - 2), r.porcija, r.porcija + 2].filter((v, i, a) => a.indexOf(v) === i).map((v) => `<button type="button" class="scale-btn num${state.portions === v ? ' is-active' : ''}" data-set-portions="${v}" aria-pressed="${state.portions === v}">${v}</button>`).join('')}
+                ${choices.map((v) => `<button type="button" class="scale-btn num${state.portions === v ? ' is-active' : ''}" data-set-portions="${v}" aria-pressed="${state.portions === v}">${v}</button>`).join('')}
               </div>
             </div>
             <ul class="ing-list">

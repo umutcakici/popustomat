@@ -1,4 +1,4 @@
-const CACHE_NAME = "popustomat-26e7d4cdbccc";
+const CACHE_NAME = "popustomat-6538ecaa";
 const SHELL = ["./", "./index.html", "./logo.png", "./manifest.json", "./grafik.js", "./ph.js", "./sentry-init.js", "./tg.js", "./privacy.html", "./about.html"];
 
 self.addEventListener("install", (e) => {
