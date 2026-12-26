@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="sr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Popustomat — Pametna korpa, barkod, provera popusta i alarmi</title>
+  <meta name="description" content="Uporedi nedeljnu korpu u 43 lanca, skeniraj EAN barkod sa udaljenošću najbližeg marketa, proveri istoriju cene i postavi lokalni alarm.">
+  <link rel="canonical" href="https://popustomat.com/market/araclar.html">
+  <script>
+    (function () {
+      var t = "";
+      try {
+        t = localStorage.getItem("popustomat_gorunum") || "";
+        if (t === "raf") t = "kagit";
+        else if (t === "crna" || t === "grafit") t = "dark";
+      } catch (e) { t = ""; }
+      if (t !== "light" && t !== "dark" && t !== "kagit") t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", t === "dark" ? "#161717" : (t === "kagit" ? "#f7f5f0" : "#ffffff"));
+    })();
+  </script>
+  <style>
+    :root, html[data-theme="light"] {
+      --bg: #ffffff;
+      --surf: #f6f6f7;
+      --surf-2: #ececef;
+      --line: #e6e6e8;
+      --ink: #111111;
+      --muted: #646469;
+      --acc: #ffd400;
+      --acc-ink: #111111;
+      --bar-bg: rgba(255, 255, 255, 0.92);
+      --card-shadow: 0 8px 24px rgba(17, 17, 17, 0.06), 0 1px 3px rgba(17, 17, 17, 0.04);
+      --ok-bg: #e8f7f0;
+      --ok-ink: #0d6e44;
+      --warn-bg: #fff4cc;
+      --warn-ink: #6a4400;
+      --bad-bg: #fde8e8;
+      --bad-ink: #8f0b07;
+    }
+    html[data-theme="dark"] {
+      --bg: #161717;
+      --surf: #222426;
+      --surf-2: #2b2e31;
+      --line: #323539;
+      --ink: #f5f5f5;
+      --muted: #aeaeb2;
+      --acc: #ffd400;
+      --acc-ink: #111111;
+      --bar-bg: rgba(22, 23, 23, 0.92);
+      --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --ok-bg: #122b20;
+      --ok-ink: #6be8ae;
+      --warn-bg: #3b2d0c;
+      --warn-ink: #ffd97d;
+      --bad-bg: #3e161a;
+      --bad-ink: #ff8e88;
+    }
+    html[data-theme="kagit"] {
+      --bg: #f7f5f0;
+      --surf: #efece4;
+      --surf-2: #e5e1d7;
+      --line: #e2ddd3;
+      --ink: #111111;
+      --muted: #57534a;
+      --acc: #ffd400;
+      --acc-ink: #111111;
+      --bar-bg: rgba(247, 245, 240, 0.92);
+      --card-shadow: 0 8px 22px rgba(17, 17, 17, 0.05);
+      --ok-bg: #e8f7f0;
+      --ok-ink: #0d6e44;
+      --warn-bg: #fff4cc;
+      --warn-ink: #6a4400;
+      --bad-bg: #fde8e8;
+      --bad-ink: #8f0b07;
+    }
+    @keyframes panelRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14.5px/1.44 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px 14px 36px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-in {
+      max-width: 780px; margin: 0 auto; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--ink); font-weight: 900; font-size: 14px;
+      min-width: 0; white-space: nowrap;
+    }
+    .brand span:last-child { overflow: hidden; text-overflow: ellipsis; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: var(--acc); color: var(--acc-ink);
+      display: inline-grid; place-items: center; font-weight: 900; flex-shrink: 0;
+    }
+    .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .lang-sw {
+      display: inline-flex; padding: 2px; border-radius: 999px;
+      background: var(--surf); border: 1px solid var(--line); gap: 1px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted);
+      font: 800 11px/1 inherit; min-height: 28px; min-width: 26px; padding: 0 6px;
+      border-radius: 999px; cursor: pointer; touch-action: manipulation;
+      user-select: none; -webkit-user-select: none;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .lang-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    .back-link {
+      color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 800;
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg); white-space: nowrap; min-height: 32px; display: inline-flex; align-items: center;
+      transition: transform 150ms cubic-bezier(.22,1,.36,1), border-color 160ms ease;
+      touch-action: manipulation;
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px;
+      margin: 12px 0 14px;
+    }
+    .tab {
+      border: 1px solid var(--line); background: var(--surf); color: var(--ink);
+      border-radius: 15px; padding: 9px 6px; min-height: 44px;
+      font: 800 12px/1.15 inherit; cursor: pointer; text-align: center;
+      touch-action: manipulation; overflow-wrap: anywhere;
+      user-select: none; -webkit-user-select: none;
+      transition: transform 150ms cubic-bezier(.22,1,.36,1), background-color 160ms ease, border-color 160ms ease;
+    }
+    .tab:active, .btn:active, .back-link:active { transform: scale(0.975); }
+    .tab[aria-selected="true"] {
+      background: var(--ink); color: var(--bg); border-color: var(--ink);
+      box-shadow: var(--card-shadow);
+    }
+    .panel { animation: panelRise 240ms cubic-bezier(.22,1,.36,1) both; }
+    .panel[hidden] { display: none; }
+    .card {
+      border: 1px solid var(--line); border-radius: 20px;
+      background: var(--bg); padding: 16px; margin-bottom: 13px;
+      box-shadow: var(--card-shadow);
+    }
+    html[data-theme="dark"] .card { background: var(--surf); }
+    .card h2 { margin: 0 0 6px; font-size: 17.5px; letter-spacing: -0.02em; }
+    .card h3 { margin: 12px 0 6px; font-size: 14px; }
+    .sub { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .inp, .sel {
+      flex: 1 1 180px; min-width: 0; min-height: 44px;
+      padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--line);
+      background: var(--bg); color: var(--ink); font: 600 14px/1.2 inherit;
+      transition: border-color 150ms ease;
+    }
+    .inp:focus, .sel:focus { outline: none; border-color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 14px; border-radius: 13px;
+      border: 1.5px solid var(--ink); background: var(--ink); color: var(--bg);
+      font: 800 13.5px/1.1 inherit; cursor: pointer; white-space: nowrap;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      transition: transform 150ms cubic-bezier(.22,1,.36,1), border-color 160ms ease, opacity 150ms ease;
+    }
+    .btn-acc { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
+    .btn-ghost { background: var(--surf); color: var(--ink); border-color: var(--line); }
+    .btn-sm { min-height: 36px; padding: 0 10px; font-size: 12px; border-radius: 10px; }
+    .btn:focus-visible, .tab:focus-visible, .lang-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .chip-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .item-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--surf);
+    }
+    html[data-theme="dark"] .item-row { background: var(--surf-2); }
+    .item-meta { min-width: 0; flex: 1 1 auto; }
+    .item-meta strong { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item-meta small { color: var(--muted); font-size: 11.5px; }
+    .qty-box { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .qty-box b { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+    .rank-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg);
+      transition: border-color 160ms ease;
+    }
+    html[data-theme="dark"] .rank-row { background: var(--surf-2); }
+    .rank-row.is-best { border-color: var(--ok-ink); background: var(--ok-bg); }
+    .rank-left { min-width: 0; flex: 1 1 auto; }
+    .rank-left strong { display: block; font-size: 13.5px; }
+    .rank-left small { color: var(--muted); font-size: 11.5px; }
+    .rank-right { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .rank-right b { display: block; font-size: 15px; }
+    .rank-right small { font-size: 11px; color: var(--muted); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .pill-bad { background: var(--bad-bg); color: var(--bad-ink); }
+    .pill-neutral { background: var(--surf); color: var(--muted); border: 1px solid var(--line); }
+    .cam-box {
+      margin-top: 10px; border-radius: 16px; overflow: hidden;
+      border: 1.5px solid var(--ink); background: #111111;
+    }
+    .cam-box[hidden] { display: none; }
+    .cam-box video { display: block; width: 100%; max-height: 260px; object-fit: cover; }
+    .perf-note { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .verdict-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: var(--surf); display: flex; flex-direction: column; gap: 6px;
+    }
+    .verdict-box.ok { border-color: var(--ok-ink); background: var(--ok-bg); }
+    .verdict-box.warn { border-color: var(--warn-ink); background: var(--warn-bg); }
+    .verdict-box.neutral { border-color: var(--line); background: var(--surf); }
+    .foot-note { margin-top: 18px; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+    .foot-note a { color: var(--ink); font-weight: 700; }
+    @media (hover: hover) and (pointer: fine) {
+      .tab:hover, .back-link:hover, .rank-row:hover { border-color: var(--ink); }
+      .btn:hover { transform: translateY(-1px); }
+    }
+    @media (pointer: coarse) {
+      .inp, .sel { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <span class="brand-mark">P</span>
+        <span id="hdr-title">Popustomat Alati</span>
+      </a>
+      <div class="top-right">
+        <div class="lang-sw" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="sr" aria-pressed="true">SR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="back-link" id="back-mkt" href="./">Market →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button type="button" class="tab" role="tab" data-tab="basket" aria-selected="true" id="tab-basket">🛒 Korpa</button>
+      <button type="button" class="tab" role="tab" data-tab="barcode" aria-selected="false" id="tab-barcode">📷 Barkod</button>
+      <button type="button" class="tab" role="tab" data-tab="check" aria-selected="false" id="tab-check">🔎 Popust</button>
+      <button type="button" class="tab" role="tab" data-tab="alarm" aria-selected="false" id="tab-alarm">🔔 Alarm</button>
+    </nav>
+
+    <!-- Location bar (shared, privacy-first on-device Haversine) -->
+    <section class="card" id="loc-card">
+      <div class="row">
+        <button type="button" class="btn btn-acc btn-sm" id="gps-btn">📍 Prikaži najbliže</button>
+        <select class="sel" id="city-sel" aria-label="City"></select>
+        <span class="pill pill-neutral" id="loc-status"></span>
+      </div>
+      <p class="sub" style="margin:6px 0 0" id="loc-privacy"></p>
+    </section>
+
+    <!-- Tab 1: Smart Basket (43 chains) -->
+    <section class="panel" id="panel-basket" role="tabpanel">
+      <div class="card">
+        <h2 id="bk-h"></h2>
+        <p class="sub" id="bk-sub"></p>
+        <div class="row">
+          <input class="inp" type="search" id="bk-search" autocomplete="off">
+          <button type="button" class="btn btn-acc" id="bk-preset"></button>
+          <button type="button" class="btn btn-ghost btn-sm" id="bk-clear"></button>
+        </div>
+        <div class="chip-list" id="bk-results"></div>
+        <h3 id="bk-items-h"></h3>
+        <div class="chip-list" id="bk-items"></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="bk-rank-h" style="margin:0"></h2>
+          <span class="perf-note" id="bk-perf"></span>
+        </div>
+        <p class="sub" id="bk-disc" style="margin-top:4px"></p>
+        <div class="chip-list" id="bk-ranking"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Camera EAN Barcode + Nearby Stores -->
+    <section class="panel" id="panel-barcode" role="tabpanel" hidden>
+      <div class="card">
+        <h2 id="bc-h"></h2>
+        <p class="sub" id="bc-sub"></p>
+        <div class="row">
+          <input class="inp" type="text" inputmode="numeric" id="bc-input" autocomplete="off">
+          <button type="button" class="btn" id="bc-lookup"></button>
+          <button type="button" class="btn btn-acc" id="bc-cam-btn"></button>
+        </div>
+        <div class="cam-box" id="bc-cam-box" hidden>
+          <video id="bc-video" playsinline muted></video>
+          <div class="row" style="padding:8px;justify-content:flex-end;background:#111111">
+            <button type="button" class="btn btn-ghost btn-sm" id="bc-cam-stop">✕</button>
+          </div>
+        </div>
+        <p class="sub" id="bc-msg" style="margin-top:8px"></p>
+        <div class="chip-list" id="bc-results"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Paste URL -> Discount History Check (RS md. 37 factual) -->
+    <section class="panel" id="panel-check" role="tabpanel" hidden>
+      <div class="card">
+        <h2 id="ck-h"></h2>
+        <p class="sub" id="ck-sub"></p>
+        <div class="row">
+          <input class="inp" type="text" id="ck-input" autocomplete="off">
+          <button type="button" class="btn btn-acc" id="ck-go"></button>
+        </div>
+        <div id="ck-samples" class="row" style="margin-top:8px"></div>
+        <div id="ck-out"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Keyword & Target Price Alarms (local preview) -->
+    <section class="panel" id="panel-alarm" role="tabpanel" hidden>
+      <div class="card">
+        <h2 id="al-h"></h2>
+        <p class="sub" id="al-sub"></p>
+        <div class="row">
+          <input class="inp" type="text" id="al-word" autocomplete="off">
+          <input class="inp" type="number" id="al-max" min="1" step="1" style="flex:0 1 130px">
+          <select class="sel" id="al-ch" style="flex:0 1 120px">
+            <option value="telegram">Telegram</option>
+            <option value="viber">Viber</option>
+            <option value="push">Push</option>
+          </select>
+          <button type="button" class="btn btn-acc" id="al-add"></button>
+        </div>
+        <div class="chip-list" id="al-list"></div>
+        <h3 id="al-match-h"></h3>
+        <div class="chip-list" id="al-matches"></div>
+      </div>
+    </section>
+
+    <p class="foot-note" id="foot-note">
+      Podaci o cenama: data.gov.rs (SODL) · Lokacije objekata: © OpenStreetMap contributors (ODbL).
+      <a href="../uporedi/index.html">Uporedi proizvode →</a>
+    </p>
+  </main>
+  <script src="./araclar.js"></script>
+</body>
+</html>

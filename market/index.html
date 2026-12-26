@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="sr" data-theme="light" data-ikon-mod="3b" data-vitrin-url="market_vitrin.json" data-sade-view="deals" data-sade-extras="closed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F3F1EB" id="meta-theme-color">
+  <title>Popustomat — Marketi Srbije · 43</title>
+  <link rel="canonical" href="https://popustomat.com/market/">
+  <meta name="description" content="Poređenje cena i aktivnih akcija u 43 trgovinska lanca u Srbiji na osnovu otvorenih podataka data.gov.rs.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Popustomat">
+  <meta property="og:title" content="Popustomat — Marketi Srbije · 43">
+  <meta property="og:description" content="Poređenje cena i aktivnih akcija u 43 trgovinska lanca u Srbiji na osnovu otvorenih podataka data.gov.rs.">
+  <meta property="og:url" content="https://popustomat.com/market/">
+  <meta property="og:image" content="https://popustomat.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Popustomat — Marketi Srbije · 43">
+  <meta name="twitter:description" content="Poređenje cena i aktivnih akcija u 43 trgovinska lanca u Srbiji na osnovu otvorenih podataka data.gov.rs.">
+  <meta name="twitter:image" content="https://popustomat.com/og.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ffd400'/%3E%3Crect x='4' y='4' width='28' height='28' rx='7' fill='%23111111'/%3E%3Ctext x='18' y='24.5' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='20' font-weight='900' fill='%23ffd400'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <script>
+    (function () {
+      var t = "";
+      try {
+        t = localStorage.getItem("popustomat_gorunum") || "";
+        if (t === "raf") t = "kagit";
+        else if (t === "crna" || t === "grafit") t = "dark";
+      } catch (e) { t = ""; }
+      if (t !== "light" && t !== "dark" && t !== "kagit" && t !== "contrast") t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var cs = document.querySelector('meta[name="color-scheme"]');
+      if (cs) cs.setAttribute("content", t === "dark" ? "dark" : "light");
+      var mt = document.getElementById("meta-theme-color");
+      if (mt) mt.setAttribute("content", t === "dark" ? "#111214" : (t === "contrast" ? "#FFFFFF" : "#F3F1EB"));
+      var m = "";
+      try { m = localStorage.getItem("popustomat_ikon_mod") || ""; } catch (e2) { m = ""; }
+      document.documentElement.setAttribute("data-ikon-mod", m === "net" ? "net" : "3b");
+      var d = "";
+      try { d = (localStorage.getItem("popustomat_dil") || "").toLowerCase(); } catch (e3) { d = ""; }
+      if (d === "sr" || d === "en" || d === "tr" || d === "ru") {
+        document.documentElement.setAttribute("lang", d);
+      }
+      var mm = "sube";
+      try {
+        var sp = new URLSearchParams(location.search || "");
+        var qm = (sp.get("mod") || "").toLowerCase();
+        var hm = (location.hash || "").toLowerCase();
+        if (qm === "online" || hm === "#online" || hm === "#mod=online" || hm.indexOf("#online&") === 0) {
+          mm = "online";
+        }
+      } catch (e4) { mm = "sube"; }
+      document.documentElement.setAttribute("data-market-mode", mm);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skip-link">Pređi na sadržaj</a>
+  <!-- Inline monochrome neutral SVG sprite (no supermarket logos, no external CDN) -->
+  <svg width="0" height="0" class="sr-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- UI icons -->
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16.2 16.2 4.6 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 5v14M6.5 5v14M9.5 5v10M12 5v14M15.5 5v10M18 5v14M21 5v14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M8.5 18.5h2M14.5 18.5h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v5.5M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 3.2A2 2 0 0 0 11.2 2.6H4.6a2 2 0 0 0-2 2v6.6a2 2 0 0 0 .6 1.4l8.3 8.3a2.2 2.2 0 0 0 3.1 0l6.3-6.3a2.2 2.2 0 0 0 0-3.1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.6" cy="7.6" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10h16v10H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 10l2-6h14l2 6M9 20v-5h6v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M13 5v4M9 15v4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.1 11.2a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2H4.5L6 16ZM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6.5" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 17 10 9h4l3.5 8M10 9h3.5M14 9l2-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <div class="in topbar-in">
+      <div class="topbar-left">
+        <a class="back-home-btn" href="/" aria-label="Nazad na Popustomat" title="Nazad na Popustomat">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-chev-l"/></svg>
+        </a>
+        <button type="button" class="brand-pill" id="brand-home" aria-label="Popustomat — Marketi Srbije">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="28" height="28">
+              <rect width="36" height="36" rx="10" fill="#111111"/>
+              <text x="18" y="25" text-anchor="middle" font-family="-apple-system,Helvetica Neue,Arial,sans-serif" font-size="22" font-weight="900" fill="#ffd400">P</text>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-title" id="brand-title">Marketi · 43</span>
+            <span class="brand-sub">Popustomat</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="sade-desk-tabs" id="sade-desk-tabs" role="tablist" aria-label="Market">
+        <button type="button" role="tab" class="sade-dtab" data-sade-pick="deals" aria-selected="true" tabindex="0">Akcije</button>
+        <button type="button" role="tab" class="sade-dtab" data-sade-pick="near" aria-selected="false" tabindex="-1">Blizu</button>
+        <button type="button" role="tab" class="sade-dtab" data-sade-pick="basket" aria-selected="false" tabindex="-1">Korpa<span class="sade-badge" data-sade-bcount hidden></span></button>
+        <button type="button" role="tab" class="sade-dtab" data-sade-pick="tools" aria-selected="false" tabindex="-1">Alati</button>
+      </nav>
+
+      <div class="topbar-controls sade-top-actions">
+        <button type="button" class="sade-settings-btn" id="sade-settings-btn" aria-label="Podešavanja" aria-haspopup="dialog" aria-expanded="false" aria-controls="sade-settings-modal">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-sliders"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="in search-strip">
+      <form class="search-form" id="search-form" role="search" autocomplete="off">
+        <div class="search-box">
+          <svg class="search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            inputmode="search"
+            enterkeyhint="search"
+            placeholder="Pretraži proizvod ili unesi EAN..."
+            aria-label="Pretraži proizvod ili unesi EAN barkod"
+          >
+          <button type="button" class="search-clear" id="search-clear" aria-label="Obriši pretragu" hidden>
+            <svg width="15" height="15" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+          <button type="button" class="barcode-btn" id="barcode-btn" title="Pretraga po EAN barkodu">
+            <svg width="15" height="15" aria-hidden="true"><use href="#i-barcode"/></svg>
+            <span id="barcode-btn-lbl">Barkod</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main class="in main-wrap" id="main-content" tabindex="-1">
+    <h1 class="sade-page-h1" id="sade-page-h1">Najpovoljnije danas</h1>
+
+    <!-- Compact inline action strip on Deals view -->
+    <div class="sade-deals-bar" id="sade-deals-bar">
+      <button type="button" class="sade-mini-pill" id="sade-extras-btn" aria-expanded="false">
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-sliders"/></svg>
+        <span id="sade-extras-lbl">Filteri</span>
+      </button>
+      <button type="button" class="sade-mini-pill" id="sade-chains-quick">
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-store"/></svg>
+        <span id="sade-chains-lbl">Marketi (43)</span>
+      </button>
+      <button type="button" class="sade-mini-pill" id="sade-online-quick">
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-bike"/></svg>
+        <span id="sade-online-lbl">Online (11)</span>
+      </button>
+    </div>
+
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Search & Barcode results -->
+    <section class="search-results-sec" id="search-results-sec" aria-label="Rezultati pretrage" hidden>
+      <div class="sec-head">
+        <div class="sec-head-l">
+          <h2 class="sec-title" id="search-results-title">Rezultati pretrage</h2>
+          <span class="sec-meta" id="search-results-meta"></span>
+        </div>
+        <button type="button" class="ghost-btn" id="search-close-btn">Zatvori</button>
+      </div>
+      <div class="search-results-list" id="search-results-list"></div><div hidden id="solo-search" class="search-results-list"></div>
+    </section>
+
+    <!-- Hyper-local Yakınım (A) + 2-Stop Basket (B) + Ev Listem (C) -->
+    <section class="pmy-root" id="pmy-root" aria-label="Marketi u blizini"></section>
+
+    <!-- Bomba carousel (<=7) -->
+    <section class="bomba-sec" id="bomba-sec" aria-label="Najpovoljnije među marketima">
+      <div class="bomba-shell">
+        <div class="bomba-top-bar">
+          <span class="bomba-kicker" id="bomba-kicker">Najpovoljnije među marketima</span>
+          <div class="bomba-controls">
+            <span class="bomba-counter" id="bomba-counter">1 / 1</span>
+            <button type="button" class="icon-circle-btn" id="bomba-prev" aria-label="Prethodna ponuda">
+              <svg width="17" height="17" aria-hidden="true"><use href="#i-chev-l"/></svg>
+            </button>
+            <button type="button" class="icon-circle-btn" id="bomba-next" aria-label="Sledeća ponuda">
+              <svg width="17" height="17" aria-hidden="true"><use href="#i-chev-r"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="bomba-track" id="bomba-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Izdvojene ponude"></div>
+        <div class="bomba-dots" id="bomba-dots" role="tablist" aria-label="Izaberi ponudu"></div>
+      </div>
+    </section>
+
+    <details id="food-picks"></details>
+    <!-- Round story chain filter strip -->
+    <section class="stories-sec" id="stories-sec" aria-label="Filter po marketima">
+      <div class="stories-row" id="stories-row" role="group" aria-label="Izaberi trgovinski lanac"></div>
+    </section>
+
+    <!-- Online-only: App-only quick-commerce info pills (Wolt Market, Glovo Express, Mister D) -->
+    <section class="online-apps-sec" id="online-apps-sec" aria-label="Samo u aplikaciji" hidden>
+      <div class="online-apps-head">
+        <span class="online-apps-kicker" id="online-apps-kicker">Samo u aplikaciji · brza dostava</span>
+      </div>
+      <div class="online-apps-row" id="online-apps-row"></div>
+      <div class="online-app-drawer" id="online-app-drawer" hidden></div>
+    </section>
+
+    <!-- Online-only: Compact Delivery & Subscription Estimator -->
+    <section class="online-est-sec" id="online-est-sec" aria-label="Kalkulator dostave" hidden></section>
+
+    <!-- Ceramic 3D category filter chips -->
+    <section class="cat-chips-sec" id="cat-chips-sec" aria-label="Filter po kategorijama">
+      <div class="cat-chips-row" id="cat-chips-row" role="tablist" aria-label="Izaberi kategoriju"></div>
+    </section>
+
+    <!-- Active chain filter banner (In-store mode) -->
+    <div class="active-chain-bar" id="active-chain-bar" hidden>
+      <div class="acb-info">
+        <span class="chain-abbr acb-badge" id="acb-badge"></span>
+        <div class="acb-text">
+          <strong id="acb-name"></strong>
+          <span id="acb-meta"></span>
+        </div>
+      </div>
+      <div class="acb-actions">
+        <button type="button" class="pill-btn-online" id="acb-online-jump" hidden>Online dostava</button>
+        <button type="button" class="pill-btn-dark" id="acb-reset">Prikaži sve</button>
+      </div>
+    </div>
+
+    <!-- Online-only: Selected online chain delivery info banner -->
+    <section class="online-delivery-banner" id="online-delivery-banner" aria-label="Informacije o dostavi" hidden></section>
+
+    <!-- Active discounts grid -->
+    <section class="grid-sec" id="grid-sec" aria-label="Aktivne akcije">
+      <div class="sec-head">
+        <div class="sec-head-l">
+          <h2 class="sec-title" id="grid-title">Aktivne akcije</h2>
+          <span class="sec-meta" id="grid-meta"></span>
+        </div>
+        <span class="sec-pill-count" id="grid-chains-pill">43 lanca</span>
+      </div>
+      <div class="pm-scope-bar" id="pm-scope-bar" hidden></div>
+      <div class="deals-grid" id="deals-grid"></div>
+      <div class="pagination-wrap" id="pagination-wrap">
+        <button type="button" class="load-more-btn" id="load-more-btn" hidden>Učitaj još</button>
+        <nav class="page-nums" id="page-nums" aria-label="Stranice ponuda"></nav>
+      </div>
+    </section>
+
+    <!-- Tools Hub Tab (all extra tools in one tidy place, zero deleted features) -->
+    <section class="sade-tools-panel" id="sade-tools-panel" aria-label="Alati i izveštaji">
+      <div class="sec-head">
+        <div class="sec-head-l">
+          <h2 class="sec-title" id="sade-tools-title">Alati i izveštaji</h2>
+          <span class="sec-meta" id="sade-tools-sub">Sve opcije na jednom urednom mestu</span>
+        </div>
+      </div>
+      <div class="sade-tools-list">
+        <button type="button" class="sade-tool-row" id="sade-tool-online">
+          <span class="sade-tool-ico" aria-hidden="true"><svg width="18" height="18"><use href="#i-bike"/></svg></span>
+          <span class="sade-tool-copy">
+            <strong id="sade-t-online-h">Online dostava (11)</strong>
+            <span id="sade-t-online-s">Wolt Market, Glovo Express, Mister D i kalkulator dostave</span>
+          </span>
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-chev-r"/></svg>
+        </button>
+        <a class="sade-tool-row" href="./karne.html" id="karne-hub-link">
+          <span class="sade-tool-ico" aria-hidden="true"><svg width="18" height="18"><use href="#i-chart"/></svg></span>
+          <span class="sade-tool-copy">
+            <strong id="sade-t-karne-h">Nedeljni izveštaj cena</strong>
+            <span id="sade-t-karne-s">Poskupljenja, manja pakovanja, pojeftinjenja i opozivi</span>
+          </span>
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-chev-r"/></svg>
+        </a>
+        <a class="sade-tool-row" href="./araclar.html" id="tools-hub-link">
+          <span class="sade-tool-ico" aria-hidden="true"><svg width="18" height="18"><use href="#i-barcode"/></svg></span>
+          <span class="sade-tool-copy">
+            <strong id="sade-t-arac-h">Korpa, kamera barkod i alarmi</strong>
+            <span id="sade-t-arac-s">Pametna korpa, skener barkoda, provera popusta i alarm</span>
+          </span>
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-chev-r"/></svg>
+        </a>
+        <button type="button" class="sade-tool-row" id="sade-tool-chains">
+          <span class="sade-tool-ico" aria-hidden="true"><svg width="18" height="18"><use href="#i-store"/></svg></span>
+          <span class="sade-tool-copy">
+            <strong id="sade-t-chains-h">Svi marketi (43)</strong>
+            <span id="sade-t-chains-s">Otvorena lista svih trgovinskih lanaca u Srbiji</span>
+          </span>
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-chev-r"/></svg>
+        </button>
+        <button type="button" class="sade-tool-row" id="sade-tool-extras">
+          <span class="sade-tool-ico" aria-hidden="true"><svg width="18" height="18"><use href="#i-tag"/></svg></span>
+          <span class="sade-tool-copy">
+            <strong id="sade-t-extras-h">Izdvojene ponude i filteri sastava</strong>
+            <span id="sade-t-extras-s">Top 10 akcija, proteini, vlakna, E-brojevi i promene cena</span>
+          </span>
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-chev-r"/></svg>
+        </button>
+        <button type="button" class="sade-tool-row" id="sample-ean-btn" hidden>
+          <span class="sade-tool-ico" aria-hidden="true"><svg width="18" height="18"><use href="#i-barcode"/></svg></span>
+          <span class="sade-tool-copy">
+            <strong id="sample-ean-label">Primer EAN</strong>
+            <span id="sade-t-ean-s">Brzi primer pretrage po barkodu</span>
+          </span>
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-chev-r"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="in footer-in">
+      <div class="footer-brand-line">
+        <strong>Popustomat</strong>
+        <span id="footer-tagline">· Nezavisno poređenje cena u Srbiji</span>
+      </div>
+      <div class="footer-meta" id="footer-source-info">
+        Izvor podataka: data.gov.rs · Licenca: sodl.
+      </div>
+      <ul class="footer-notes">
+        <li id="footer-note-1">Linkovi ka prodavnicama nisu u izvoru cena; slike (gde postoje) i nutritivni/INCI podaci su podaci zajednice Open Food/Beauty/Products Facts (CC BY-SA 3.0 · ODbL).</li>
+        <li id="footer-note-2">Nazivi trgovaca pripadaju njihovim vlasnicima; Popustomat je nezavisni servis za poređenje cena.</li>
+        <li id="footer-note-3">Nutri-Score nije prikazan (čeka se odobrenje SpF).</li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Price Comparison Drawer / Modal -->
+  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="cmp-title" hidden>
+    <div class="modal-sheet compare-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div class="sheet-head-copy">
+          <span class="sheet-eyebrow" id="cmp-eyebrow">Poređenje cena u svim marketima</span>
+          <h2 class="sheet-title" id="cmp-title">Proizvod</h2>
+        </div>
+        <button type="button" class="sheet-close" id="cmp-close" aria-label="Zatvori poređenje">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="cmp-body"></div>
+    </div>
+  </div>
+
+  <!-- All 43 Chains Modal / Sheet -->
+  <div class="modal-backdrop" id="chains-modal" role="dialog" aria-modal="true" aria-labelledby="ch-title" hidden>
+    <div class="modal-sheet chains-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div class="sheet-head-copy">
+          <span class="sheet-eyebrow" id="ch-eyebrow">Otvoreni podaci · data.gov.rs</span>
+          <h2 class="sheet-title" id="ch-title">Svi marketi (43)</h2>
+        </div>
+        <button type="button" class="sheet-close" id="ch-close" aria-label="Zatvori listu marketa">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="chains-search-wrap">
+        <div class="search-box compact-box">
+          <svg class="search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="chains-search-input" class="search-input" placeholder="Filtriraj lanac..." aria-label="Filtriraj listu marketa">
+        </div>
+      </div>
+      <div class="sheet-body chains-list" id="chains-list"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Fixed Bottom 4-Tab Bar -->
+  <nav class="sade-bottom-nav" id="sade-bottom-nav" role="tablist" aria-label="Navigacija marketa">
+    <button type="button" role="tab" class="sade-btab" data-sade-pick="deals" aria-selected="true" tabindex="0">
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-tag"/></svg>
+      <span data-sade-lbl="deals">Akcije</span>
+    </button>
+    <button type="button" role="tab" class="sade-btab" data-sade-pick="near" aria-selected="false" tabindex="-1">
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-pin"/></svg>
+      <span data-sade-lbl="near">Blizu</span>
+    </button>
+    <button type="button" role="tab" class="sade-btab" data-sade-pick="basket" aria-selected="false" tabindex="-1">
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-bag"/></svg>
+      <span data-sade-lbl="basket">Korpa</span>
+      <span class="sade-badge" data-sade-bcount hidden></span>
+    </button>
+    <button type="button" role="tab" class="sade-btab" data-sade-pick="tools" aria-selected="false" tabindex="-1">
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-grid"/></svg>
+      <span data-sade-lbl="tools">Alati</span>
+    </button>
+  </nav>
+
+  <!-- Settings & Mode Sheet (keeps all existing controls/IDs intact!) -->
+  <div class="modal-backdrop" id="sade-settings-modal" role="dialog" aria-modal="true" aria-labelledby="sade-set-title" hidden>
+    <div class="modal-sheet sade-settings-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div class="sheet-head-copy">
+          <h2 class="sheet-title" id="sade-set-title">Izgled i podešavanja</h2>
+        </div>
+        <button type="button" class="sheet-close" id="sade-set-close" aria-label="Zatvori podešavanja">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body sade-set-body">
+        <div class="sade-set-row sade-set-stack">
+          <span class="sade-set-lbl" id="sade-set-mode-lbl">Način kupovine</span>
+          <nav class="mode-bar" id="mode-bar" aria-label="Način kupovine">
+            <div class="mode-seg" id="mode-seg" role="tablist" aria-label="Izaberi način kupovine">
+              <button type="button" role="tab" class="mode-btn is-active" id="mode-btn-sube" data-mode-pick="sube" aria-selected="true" tabindex="0">
+                <span class="mode-lbl" id="mode-lbl-sube">U prodavnici</span>
+                <span class="mode-cnt" id="mode-cnt-sube">43</span>
+              </button>
+              <button type="button" role="tab" class="mode-btn" id="mode-btn-online" data-mode-pick="online" aria-selected="false" tabindex="-1">
+                <span class="mode-lbl" id="mode-lbl-online">Online dostava</span>
+                <span class="mode-cnt" id="mode-cnt-online">11</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+        <div class="sade-set-row">
+          <span class="sade-set-lbl" id="sade-set-lang-lbl">Jezik</span>
+          <div class="lang-sw" id="lang-sw" role="group" aria-label="Jezik / Language / Dil / Язык">
+            <button type="button" class="lang-btn" data-lang-pick="sr" aria-pressed="true">SR</button>
+            <button type="button" class="lang-btn" data-lang-pick="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-btn" data-lang-pick="tr" aria-pressed="false">TR</button>
+            <button type="button" class="lang-btn" data-lang-pick="ru" aria-pressed="false">RU</button>
+          </div>
+        </div>
+        <div class="sade-set-row">
+          <span class="sade-set-lbl" id="sade-set-theme-lbl">Tema</span>
+          <div class="theme-swatches" role="group" aria-label="Izaberi temu">
+            <button type="button" class="sw-dot sw-light" data-theme-pick="light" aria-label="Svetla tema (Bela)" title="Bela" aria-pressed="true"></button>
+            <button type="button" class="sw-dot sw-dark" data-theme-pick="dark" aria-label="Tamna tema (Obsidijan)" title="Obsidijan" aria-pressed="false"></button>
+            <button type="button" class="sw-dot sw-kagit" data-theme-pick="kagit" aria-label="Papir tema" title="Papir" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="sade-set-row">
+          <span class="sade-set-lbl" id="sade-set-net-lbl">Visok kontrast</span>
+          <button type="button" class="net-toggle" id="net-toggle" aria-pressed="false" aria-label="Oštrije ikone — visok kontrast (Daha net)" title="Oštrije / Daha net">
+            <span class="net-dot" aria-hidden="true"></span>
+            <span class="net-lbl" id="net-lbl">Oštrije</span>
+          </button>
+        </div>
+        <div class="sade-set-meta">
+          <span class="trust-inline" id="trust-inline">Otvoreni podaci · 43 lanca</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+<script src="yakin.js" defer></script>
+</body>
+</html>

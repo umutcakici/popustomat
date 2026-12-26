@@ -1,0 +1,20 @@
+# Popustomat
+
+> Verified price-drop tracker for Balkan e-commerce stores. Tracks real price history and filters out fake or inflated discounts.
+
+## Markets
+
+- [Srbija (RS)](https://popustomat.com/#rs): Currency RSD, 82 verified deals, 7527 catalog offers (store-stated discount)
+- [Serbia — Russian UI (RU)](https://popustomat.com/#ru): Currency RSD, mirrors Serbia pool (82 verified deals, 7527 catalog offers (store-stated discount))
+
+## Core Pages
+
+- [Home](https://popustomat.com/): Active verified deals and store catalog by country
+- [About Popustomat](https://popustomat.com/about.html): Price-history verification methodology
+- [Travel Guides](https://popustomat.com/vodici/): Original Belgrade, Serbia and Balkan travel checklists (Serbian, English, Russian)
+- [Privacy & Terms](https://popustomat.com/privacy.html): Analytics, affiliate disclosures, and terms
+- [Sitemap](https://popustomat.com/sitemap.xml): Country entries and individual product pages (`/p/<country>/<id>.html`) with `schema.org/Product` and `Offer` JSON-LD
+
+## Contact
+
+- Email: hello@popustomat.com

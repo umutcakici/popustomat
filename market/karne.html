@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="sr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <title>Popustomat — Nedeljni izveštaj: poskupljenja i manja pakovanja</title>
+  <link rel="canonical" href="https://popustomat.com/market/karne.html">
+  <meta name="description" content="Top 10 poskupljenja, skupljih malih pakovanja (skrivena poskupljenja) i stvarnih pojeftinjenja u marketima Srbije.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Popustomat">
+  <meta property="og:title" content="Popustomat — Nedeljni izveštaj cena">
+  <meta property="og:description" content="Top 10 poskupljenja, malih pakovanja sa većom cenom po kg/L i realnih popusta.">
+  <meta property="og:url" content="https://popustomat.com/market/karne.html">
+  <meta property="og:image" content="https://popustomat.com/og.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ffd400'/%3E%3Crect x='4' y='4' width='28' height='28' rx='7' fill='%23111111'/%3E%3Ctext x='18' y='24.5' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='20' font-weight='900' fill='%23ffd400'%3EP%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var t = "";
+      try {
+        t = localStorage.getItem("popustomat_gorunum") || "";
+        if (t === "raf") t = "kagit";
+        else if (t === "crna" || t === "grafit") t = "dark";
+      } catch (e) {}
+      if (t !== "light" && t !== "dark" && t !== "kagit") t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .kr-wrap { max-width: 760px; margin: 0 auto; padding: 14px 12px 48px; }
+    .kr-head { display: flex; flex-direction: column; gap: 10px; background: var(--surface, #fff); border: 1.5px solid var(--border, #e5e5e5); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .kr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .kr-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--text, #111); text-decoration: none; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--border, #d4d4d4); background: var(--surface, #fff); }
+    .kr-title { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 900; color: var(--text, #111); }
+    .kr-sub { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted, #4a4a4a); }
+    .kr-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .kr-kpi { border-radius: 12px; padding: 10px 8px; border: 1px solid var(--border, #e5e5e5); background: var(--bg, #f7f7f7); text-align: center; }
+    .kr-kpi strong { display: block; font-size: 19px; font-weight: 900; color: var(--text, #111); }
+    .kr-kpi span { display: block; font-size: 11px; color: var(--muted, #4a4a4a); margin-top: 2px; }
+    .kr-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .kr-share { border: 0; cursor: pointer; background: #ffd400; color: #111111; font-weight: 800; font-size: 13px; padding: 9px 14px; border-radius: 999px; }
+    .kr-share:hover { filter: brightness(0.95); }
+    .kr-copied { font-size: 12px; font-weight: 700; color: var(--text, #111); }
+    .kr-sec { background: var(--surface, #fff); border: 1.5px solid var(--border, #e5e5e5); border-radius: 18px; padding: 14px; margin-bottom: 14px; }
+    .kr-sec h2 { margin: 0 0 10px; font-size: 16px; font-weight: 900; color: var(--text, #111); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kr-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .kr-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; border: 1px solid var(--border, #e6e6e6); background: var(--bg, #fafafa); text-decoration: none; color: inherit; }
+    .kr-row:hover { border-color: #111111; }
+    .kr-rank { width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; background: #111111; color: #ffd400; }
+    .kr-name { font-size: 13.5px; font-weight: 700; color: var(--text, #111); line-height: 1.3; word-break: break-word; }
+    .kr-meta { font-size: 11.5px; color: var(--muted, #4a4a4a); margin-top: 2px; line-height: 1.35; }
+    .kr-badge { font-size: 12px; font-weight: 900; padding: 5px 8px; border-radius: 8px; white-space: nowrap; }
+    .kr-up { background: #ffe4e6; color: #9f1239; }
+    .kr-down { background: #dcfce7; color: #166534; }
+    .kr-pack { background: #fef3c7; color: #92400e; }
+    [data-theme="dark"] .kr-up { background: #4c1d24; color: #fecdd3; }
+    [data-theme="dark"] .kr-down { background: #143322; color: #bbf7d0; }
+    [data-theme="dark"] .kr-pack { background: #452e10; color: #fde68a; }
+    [data-theme="dark"] .kr-row:hover { border-color: #ffd400; }
+    .kr-empty { font-size: 13px; color: var(--muted, #4a4a4a); margin: 4px 0; }
+    .kr-note { font-size: 11.5px; color: var(--muted, #4a4a4a); text-align: center; line-height: 1.45; margin: 14px 0 0; }
+    .kr-lang { display: inline-flex; gap: 4px; }
+    .kr-lang button { border: 1px solid var(--border, #d4d4d4); background: var(--surface, #fff); color: var(--text, #111); border-radius: 8px; padding: 5px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .kr-lang button[aria-pressed="true"] { background: #111111; color: #ffd400; border-color: #111111; }
+  </style>
+</head>
+<body>
+  <main class="kr-wrap" id="karne-main">
+    <section class="kr-head">
+      <div class="kr-top">
+        <a class="kr-back" href="./" id="kr-back">← Market</a>
+        <div class="kr-lang" role="group" aria-label="Language">
+          <button type="button" data-lang="sr" aria-pressed="true">SR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+      <h1 class="kr-title" id="kr-title">Nedeljni izveštaj cena</h1>
+      <p class="kr-sub" id="kr-sub">Top 10 poskupljenja (30 dana), malih pakovanja sa većom cenom po kg/L i pojeftinjenja. Podaci: data.gov.rs.</p>
+      <div class="kr-kpis">
+        <div class="kr-kpi"><strong id="kpi-up">0</strong><span id="kpi-up-lbl">Poskupelo</span></div>
+        <div class="kr-kpi"><strong id="kpi-pack">0</strong><span id="kpi-pack-lbl">Skuplja mala pak.</span></div>
+        <div class="kr-kpi"><strong id="kpi-down">0</strong><span id="kpi-down-lbl">Pojeftinilo</span></div>
+      </div>
+      <div class="kr-actions">
+        <button type="button" class="kr-share" id="kr-share-btn">Podeli izveštaj</button>
+        <span class="kr-copied" id="kr-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="kr-sec" aria-labelledby="h-up">
+      <h2 id="h-up">Top 10 · Poskupelo</h2>
+      <ol class="kr-list" id="list-up"></ol>
+    </section>
+
+    <section class="kr-sec" aria-labelledby="h-pack">
+      <h2 id="h-pack">Top 10 · Skuplje malo pakovanje</h2>
+      <ol class="kr-list" id="list-pack"></ol>
+    </section>
+
+    <section class="kr-sec" aria-labelledby="h-down">
+      <h2 id="h-down">Top 10 · Pojeftinilo</h2>
+      <ol class="kr-list" id="list-down"></ol>
+    </section>
+
+    <section class="kr-sec" id="sec-recall" aria-labelledby="h-recall" hidden>
+      <h2 id="h-recall">Bezbednosni opozivi (EU Safety Gate)</h2>
+      <ol class="kr-list" id="list-recall"></ol>
+    </section>
+
+    <p class="kr-note" id="kr-note">Izvor: otvoreni podaci trgovinskih lanaca Srbije (data.gov.rs). Uključeni su samo proizvodi praćeni najmanje 2 različita dana.</p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var I18N = {
+        sr: {
+          back: "← Market",
+          title: "Nedeljni izveštaj cena",
+          sub: "Top 10 poskupljenja (30 dana), skupljih malih pakovanja (cena po kg/L) i stvarnih pojeftinjenja. Podaci: data.gov.rs.",
+          upLbl: "Poskupelo",
+          packLbl: "Skuplja pakovanja",
+          downLbl: "Pojeftinilo",
+          hUp: "Top 10 · Najveća poskupljenja",
+          hPack: "Top 10 · Skuplja mala pakovanja",
+          hDown: "Top 10 · Najveća pojeftinjenja",
+          share: "Podeli izveštaj",
+          copied: "Link i sažetak kopirani.",
+          empty: "Nema dovoljno podataka.",
+          vs: "vs",
+          note: "Izvor: otvoreni podaci trgovinskih lanaca Srbije (data.gov.rs). Računaju se samo artikli praćeni najmanje 2 različita dana.",
+          shareHead: "Popustomat · Nedeljni izveštaj cena"
+        },
+        en: {
+          back: "← Market",
+          title: "Weekly Price Report",
+          sub: "Top 10 price hikes (30 days), costlier small packs (per kg/L) and real price drops. Data: data.gov.rs.",
+          upLbl: "Price hikes",
+          packLbl: "Costlier small packs",
+          downLbl: "Price drops",
+          hUp: "Top 10 · Biggest price hikes",
+          hPack: "Top 10 · Costlier small packs",
+          hDown: "Top 10 · Biggest price drops",
+          share: "Share report",
+          copied: "Link and summary copied.",
+          empty: "Not enough tracked data.",
+          vs: "vs",
+          note: "Source: Serbia open retail price data (data.gov.rs). Only items tracked on at least 2 distinct days are included.",
+          shareHead: "Popustomat · Weekly Price Report"
+        },
+        tr: {
+          back: "← Market",
+          title: "Haftalık Zam ve Gizli Zam Karnesi",
+          sub: "Son 30 günde en çok zamlanan 10 ürün, küçük boyu daha pahalı 10 paket ve fiyatı en çok düşen 10 ürün.",
+          upLbl: "Zamlanan",
+          packLbl: "Pahalı küçük paket",
+          downLbl: "Fiyatı düşen",
+          hUp: "İlk 10 · En Çok Zamlananlar",
+          hPack: "İlk 10 · Küçük Boy Pahalı Paketler",
+          hDown: "İlk 10 · Fiyatı En Çok Düşenler",
+          share: "Raporu Paylaş",
+          copied: "Bağlantı ve özet kopyalandı.",
+          empty: "Yeterli veri yok.",
+          vs: "yerine",
+          note: "Kaynak: Sırbistan açık market fiyat verileri (data.gov.rs). Yalnız en az 2 farklı gün izlenen ürünler dahildir.",
+          shareHead: "Popustomat · Haftalık Zam Karnesi"
+        },
+        ru: {
+          back: "← Маркет",
+          title: "Недельный отчёт цен",
+          sub: "Топ-10 подорожаний (30 дней), более дорогих маленьких упаковок (за кг/л) и реальных снижений цен.",
+          upLbl: "Подорожало",
+          packLbl: "Дороже в малой упак.",
+          downLbl: "Подешевело",
+          hUp: "Топ-10 · Самые большие подорожания",
+          hPack: "Топ-10 · Дорогие маленькие упаковки",
+          hDown: "Топ-10 · Самые большие снижения",
+          share: "Поделиться отчётом",
+          copied: "Ссылка и сводка скопированы.",
+          empty: "Недостаточно данных.",
+          vs: "против",
+          note: "Источник: открытые данные торговых сетей Сербии (data.gov.rs). Учтены товары с историей от 2 разных дней.",
+          shareHead: "Popustomat · Недельный отчёт цен"
+        }
+      };
+
+      var lang = "sr";
+      try {
+        var saved = (localStorage.getItem("popustomat_dil") || "").toLowerCase();
+        if (I18N[saved]) lang = saved;
+      } catch (e) {}
+
+      var zamData = null;
+      var gramajData = null;
+      var recallData = null;
+
+      function fmtRsd(v) {
+        var n = Number(v);
+        if (!isFinite(n) || n <= 0) return "";
+        return Math.round(n).toLocaleString("sr-RS") + " RSD";
+      }
+
+      function clearEl(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      function makeRow(idx, name, meta, badgeText, badgeCls, href) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.className = "kr-row";
+        a.href = href;
+
+        var rk = document.createElement("span");
+        rk.className = "kr-rank";
+        rk.textContent = String(idx + 1);
+
+        var body = document.createElement("div");
+        var nm = document.createElement("div");
+        nm.className = "kr-name";
+        nm.textContent = name;
+        var mt = document.createElement("div");
+        mt.className = "kr-meta";
+        mt.textContent = meta;
+        body.appendChild(nm);
+        body.appendChild(mt);
+
+        var bg = document.createElement("span");
+        bg.className = "kr-badge " + badgeCls;
+        bg.textContent = badgeText;
+
+        a.appendChild(rk);
+        a.appendChild(body);
+        a.appendChild(bg);
+        li.appendChild(a);
+        return li;
+      }
+
+      function render() {
+        var t = I18N[lang] || I18N.sr;
+        document.documentElement.setAttribute("lang", lang);
+        document.getElementById("kr-back").textContent = t.back;
+        document.getElementById("kr-title").textContent = t.title;
+        document.getElementById("kr-sub").textContent = t.sub;
+        document.getElementById("kpi-up-lbl").textContent = t.upLbl;
+        document.getElementById("kpi-pack-lbl").textContent = t.packLbl;
+        document.getElementById("kpi-down-lbl").textContent = t.downLbl;
+        document.getElementById("h-up").textContent = t.hUp;
+        document.getElementById("h-pack").textContent = t.hPack;
+        document.getElementById("h-down").textContent = t.hDown;
+        document.getElementById("kr-share-btn").textContent = t.share;
+        document.getElementById("kr-note").textContent = t.note;
+
+        var btns = document.querySelectorAll(".kr-lang button");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang") === lang ? "true" : "false");
+        }
+
+        var artis = (zamData && Array.isArray(zamData.artis)) ? zamData.artis.slice() : [];
+        var dusus = (zamData && Array.isArray(zamData.dusus)) ? zamData.dusus.slice() : [];
+        var gruplar = (gramajData && gramajData.gruplar && typeof gramajData.gruplar === "object") ? gramajData.gruplar : {};
+
+        artis.sort(function (a, b) { return (Number(b.fark_pct) || 0) - (Number(a.fark_pct) || 0); });
+        dusus.sort(function (a, b) { return Math.abs(Number(b.fark_pct) || 0) - Math.abs(Number(a.fark_pct) || 0); });
+
+        var packItems = [];
+        Object.keys(gruplar).forEach(function (gid) {
+          var g = gruplar[gid];
+          if (!g || !Array.isArray(g.paketler) || g.paketler.length < 2) return;
+          var best = g.paketler.find(function (p) { return p.ean === g.en_avantaj_ean; }) || g.paketler[g.paketler.length - 1];
+          var worst = null;
+          g.paketler.forEach(function (p) {
+            if (p && p.uyari && (!worst || Number(p.fark_pct) > Number(worst.fark_pct))) {
+              worst = p;
+            }
+          });
+          if (worst && best && worst.ean !== best.ean && Number(worst.fark_pct) >= 15) {
+            packItems.push({
+              ad: String(g.ad || g.marka || gid),
+              marka: String(g.marka || ""),
+              birim: String(g.birim_etiket || "kg"),
+              worst: worst,
+              best: best,
+              fark: Number(worst.fark_pct) || 0
+            });
+          }
+        });
+        packItems.sort(function (a, b) { return b.fark - a.fark; });
+
+        var ozet = (zamData && zamData.ozet) ? zamData.ozet : {};
+        document.getElementById("kpi-up").textContent = String(ozet.toplam_artis || ozet.artis || artis.length || 0);
+        document.getElementById("kpi-pack").textContent = String(packItems.length || 0);
+        document.getElementById("kpi-down").textContent = String(ozet.toplam_dusus || ozet.dusus || dusus.length || 0);
+
+        var elUp = document.getElementById("list-up");
+        clearEl(elUp);
+        if (!artis.length) {
+          var p1 = document.createElement("li"); p1.className = "kr-empty"; p1.textContent = t.empty; elUp.appendChild(p1);
+        } else {
+          artis.slice(0, 10).forEach(function (x, i) {
+            var name = String(x.ad || x.ean || "");
+            var pct = Math.abs(Number(x.fark_pct) || 0).toFixed(1);
+            var meta = [fmtRsd(x.eski_fiyat) + " → " + fmtRsd(x.yeni_fiyat), String(x.zincir_ad || x.kisa || x.zincir || "")].filter(Boolean).join(" · ");
+            var href = "./?q=" + encodeURIComponent(String(x.ean || name));
+            elUp.appendChild(makeRow(i, name, meta, "+" + pct + "%", "kr-up", href));
+          });
+        }
+
+        var elPack = document.getElementById("list-pack");
+        clearEl(elPack);
+        if (!packItems.length) {
+          var p2 = document.createElement("li"); p2.className = "kr-empty"; p2.textContent = t.empty; elPack.appendChild(p2);
+        } else {
+          packItems.slice(0, 10).forEach(function (x, i) {
+            var meta = x.worst.miktar + " (" + fmtRsd(x.worst.birim_fiyat) + "/" + x.birim + ") " + t.vs + " " + x.best.miktar + " (" + fmtRsd(x.best.birim_fiyat) + "/" + x.birim + ")";
+            var href = "./?q=" + encodeURIComponent(String(x.worst.ean || x.ad));
+            elPack.appendChild(makeRow(i, x.ad, meta, "+" + x.fark.toFixed(1) + "%", "kr-pack", href));
+          });
+        }
+
+        var elDown = document.getElementById("list-down");
+        clearEl(elDown);
+        if (!dusus.length) {
+          var p3 = document.createElement("li"); p3.className = "kr-empty"; p3.textContent = t.empty; elDown.appendChild(p3);
+        } else {
+          dusus.slice(0, 10).forEach(function (x, i) {
+            var name = String(x.ad || x.ean || "");
+            var pct = Math.abs(Number(x.fark_pct) || 0).toFixed(1);
+            var meta = [fmtRsd(x.eski_fiyat) + " → " + fmtRsd(x.yeni_fiyat), String(x.zincir_ad || x.kisa || x.zincir || "")].filter(Boolean).join(" · ");
+            var href = "./?q=" + encodeURIComponent(String(x.ean || name));
+            elDown.appendChild(makeRow(i, name, meta, "−" + pct + "%", "kr-down", href));
+          });
+        }
+
+        var secRecall = document.getElementById("sec-recall");
+        var elRecall = document.getElementById("list-recall");
+        clearEl(elRecall);
+        var recalls = (recallData && Array.isArray(recallData.uyarilar)) ? recallData.uyarilar : [];
+        if (recalls.length) {
+          secRecall.hidden = false;
+          recalls.slice(0, 10).forEach(function (u, i) {
+            var safeUrl = (typeof u.url === "string" && u.url.indexOf("https://") === 0) ? u.url : "#";
+            var nm = [String(u.marka || ""), String(u.urun || "")].filter(Boolean).join(" · ");
+            var mt = [String(u.risk || ""), String(u.duzey || ""), String(u.ulke || ""), String(u.tarih || ""), String(u.atif || "")].filter(Boolean).join(" · ");
+            elRecall.appendChild(makeRow(i, nm || String(u.olay_no || ""), mt, String(u.olay_no || "OPOZIV"), "kr-up", safeUrl));
+          });
+        } else {
+          secRecall.hidden = true;
+        }
+      }
+
+      document.querySelectorAll(".kr-lang button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pick = btn.getAttribute("data-lang");
+          if (I18N[pick]) {
+            lang = pick;
+            try { localStorage.setItem("popustomat_dil", lang); } catch (e) {}
+            render();
+          }
+        });
+      });
+
+      document.getElementById("kr-share-btn").addEventListener("click", function () {
+        var t = I18N[lang] || I18N.sr;
+        var text = t.shareHead + " — " + location.href;
+        var st = document.getElementById("kr-status");
+        if (navigator.share) {
+          navigator.share({ title: t.title, text: t.shareHead, url: location.href }).catch(function () {});
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            st.textContent = t.copied;
+            setTimeout(function () { st.textContent = ""; }, 2600);
+          }).catch(function () {});
+        }
+      });
+
+      Promise.all([
+        fetch("./fiyat_degisim.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch("./gramaj_kiyas.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch("./geri_cagirma.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (arr) {
+        zamData = arr[0];
+        gramajData = arr[1];
+        recallData = arr[2];
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
