@@ -2,10 +2,12 @@
  * Link Yapıştır İndirim Kontrolü ve Yerel Kelime/Fiyat Alarmı.
  * - GPS koordinatı sunucuya ASLA gönderilmez (0 bayt ağ çıkışı).
  * - Harici CDN veya üçüncü taraf betik yoktur.
+ * - Tek Çatı Porselen 3 tema (light / dark / contrast) ve popustomat_gorunum ile uyumlu.
  */
 (() => {
   "use strict";
 
+  const THEME_KEY = "popustomat_gorunum";
   const BASKET_STORAGE_NAME = "popustomat_basket_v1";
   const ALARM_KEY = "popustomat_keyword_alarms_v1";
   const CITY_STORAGE_NAME = "popustomat_city_v1";
@@ -14,11 +16,15 @@
 
   const I18N = {
     sr: {
-      hdr: "Popustomat", back: "Market →",
+      hdr: "Popustomat", back: "← Market", karneNav: "Izveštaj",
+      pageH1: "Alati za markete",
+      pageSub: "Uporedi 43 lanca, skeniraj EAN barkod, proveri 30-dnevnu istoriju popusta i sačuvaj lokalne alarme.",
+      thLight: "Svetla", thDark: "Tamna", thContrast: "Kontrast",
       foot: "Podaci o cenama: data.gov.rs (SODL) · Lokacije: © OpenStreetMap contributors (ODbL).",
+      karneLink: "Nedeljni izveštaj →",
       cmpLink: "Uporedi proizvode →",
-      tBasket: "🛒 Korpa", tBarcode: "📷 Barkod", tCheck: "🔎 Popust", tAlarm: "🔔 Alarm",
-      gpsBtn: "📍 Prikaži najbliže", cityPh: "— Izaberi grad —",
+      tBasket: "Korpa", tBarcode: "Barkod", tCheck: "Popust", tAlarm: "Alarm",
+      gpsBtn: "Najbliži", cityPh: "— Izaberi grad —",
       locNone: "Lokacija nije izabrana", locGps: "GPS (samo uređaj)", locCity: "Grad: {c}",
       locDenied: "GPS odbijen — izaberi grad",
       locPrivacy: "GPS se obrađuje isključivo na uređaju (0 bajtova ide na server). Cena lanca/formata · zaliha po objektu može da varira.",
@@ -28,16 +34,19 @@
       bkPreset: "Test korpa (12)", bkClear: "Očisti",
       bkItemsH: "Tvoja korpa ({n})", bkEmpty: "Korpa je prazna. Dodaj proizvod iznad ili klikni „Test korpa (12)“.",
       bkRankH: "Poredak 43 lanca",
-      bkDisc: "Prvo lanci koji imaju sve artikle. Zatim lanci sa delimičnim pokrivanjem (nedostajući jasno označeni).",
-      bkMissing: "nedostaje {n}", bkFull: "svi artikli", bkNearest: "{d} · {f}",
+      bkDisc: "Prvo lanci koji imaju sve artikle (najjeftiniji zelen). Zatim lanci sa nedostajućim artiklima (obeleženi ćilibarno).",
+      bkMissing: "nedostaje {n}", bkFull: "svi artikli", bkBest: "najjeftiniji · svi artikli",
+      bkDiff: "+{d} od najjeftinijeg", bkNearest: "{d} · {f}",
       bcH: "Kamera EAN barkod + najbliži marketi",
       bcSub: "Skeniraj barkod sa rafa ili unesi 8–14 cifara ručno.",
-      bcPh: "npr. 8600037000312", bcGo: "Proveri EAN", bcCam: "Otvori kameru",
+      bcPh: "npr. 8600037000312", bcGo: "Proveri EAN", bcCam: "Otvori kameru", bcStop: "Zatvori",
       bcNoCam: "Ovaj pregledač ne podržava kameru/BarcodeDetector — unesi barkod ručno.",
       bcCamOn: "Usmeri kameru ka EAN barkodu…", bcCamDeny: "Pristup kameri je odbijen — unesi barkod ručno.",
       bcNotFound: "Barkod {e} nije pronađen u trenutnom preseku.", bcNeedDigits: "Unesi 8–14 cifara EAN barkoda.",
       bcFoundMeta: "{n} lanaca · cena lanca/formata, zaliha po objektu može da varira",
-      bcSale: "akcija",
+      bcSale: "akcija", bcCheapest: "najjeftiniji",
+      bcRecallHead: "Bezbednosni opoziv (EU Safety Gate {no}):",
+      bcRecallLink: "Zvanično obaveštenje ↗",
       ckH: "Nalepi link → Provera istorije popusta",
       ckSub: "Činjenični pregled prema posmatranoj 30-dnevnoj istoriji (bez optužbi, bez nagađanja).",
       ckPh: "Nalepi link proizvoda (emmezeta.rs, gigatron.rs…) ili naziv", ckGo: "Proveri",
@@ -53,16 +62,20 @@
       alH: "Alarm za ključnu reč / ciljnu cenu",
       alSub: "Lokalni pregled (čuva se samo na uređaju; automatske poruke još nisu uključene).",
       alWordPh: "Ključna reč (npr. xiaomi, kafa, mleko)", alMaxPh: "Maks RSD",
-      alAdd: "Sačuvaj alarm", alDel: "Obriši",
+      alAdd: "Sačuvaj", alDel: "Obriši",
       alEmpty: "Još nema sačuvanih alarma.", alMatchH: "Trenutna poklapanja ({n})",
       alNoMatch: "Nema poklapanja u trenutnom preseku.", alNeedWord: "Unesi bar 2 slova.",
     },
     en: {
-      hdr: "Popustomat", back: "Grocery →",
+      hdr: "Popustomat", back: "← Grocery", karneNav: "Report",
+      pageH1: "Grocery tools",
+      pageSub: "Compare 43 chains, scan EAN barcodes, check 30-day discount history and save local price alerts.",
+      thLight: "Light", thDark: "Dark", thContrast: "Contrast",
       foot: "Price data: data.gov.rs (SODL) · Branch locations: © OpenStreetMap contributors (ODbL).",
+      karneLink: "Weekly report →",
       cmpLink: "Compare products →",
-      tBasket: "🛒 Basket", tBarcode: "📷 Barcode", tCheck: "🔎 Discount", tAlarm: "🔔 Alert",
-      gpsBtn: "📍 Show nearest", cityPh: "— Choose city —",
+      tBasket: "Basket", tBarcode: "Barcode", tCheck: "Discount", tAlarm: "Alerts",
+      gpsBtn: "Nearest", cityPh: "— Choose city —",
       locNone: "No location selected", locGps: "GPS (device only)", locCity: "City: {c}",
       locDenied: "GPS denied — pick a city",
       locPrivacy: "GPS stays strictly on your device (0 bytes sent to server). Chain/format price · branch stock may vary.",
@@ -72,16 +85,19 @@
       bkPreset: "Test basket (12)", bkClear: "Clear",
       bkItemsH: "Your basket ({n})", bkEmpty: "Basket is empty. Add items above or tap “Test basket (12)”.",
       bkRankH: "43-chain ranking",
-      bkDisc: "Chains with all items appear first; partial matches clearly show missing items.",
-      bkMissing: "missing {n}", bkFull: "all items", bkNearest: "{d} · {f}",
+      bkDisc: "Chains with all items appear first (cheapest in green); partial matches clearly show missing items in amber.",
+      bkMissing: "missing {n}", bkFull: "all items", bkBest: "cheapest · all items",
+      bkDiff: "+{d} vs cheapest", bkNearest: "{d} · {f}",
       bcH: "Camera EAN barcode + nearest stores",
       bcSub: "Scan a shelf barcode or type 8–14 digits manually.",
-      bcPh: "e.g. 8600037000312", bcGo: "Check EAN", bcCam: "Open camera",
+      bcPh: "e.g. 8600037000312", bcGo: "Check EAN", bcCam: "Open camera", bcStop: "Close",
       bcNoCam: "This browser lacks camera/BarcodeDetector — enter barcode manually.",
       bcCamOn: "Point camera at an EAN barcode…", bcCamDeny: "Camera permission denied — enter barcode manually.",
       bcNotFound: "Barcode {e} was not found in the current snapshot.", bcNeedDigits: "Enter 8–14 EAN digits.",
       bcFoundMeta: "{n} chains · chain/format price, branch stock may vary",
-      bcSale: "promo",
+      bcSale: "promo", bcCheapest: "cheapest",
+      bcRecallHead: "Safety recall (EU Safety Gate {no}):",
+      bcRecallLink: "Official alert ↗",
       ckH: "Paste link → Price history check",
       ckSub: "Factual check based on observed 30-day history (no accusations, no guessing).",
       ckPh: "Paste store URL (emmezeta.rs, gigatron.rs…) or product name", ckGo: "Check",
@@ -97,16 +113,20 @@
       alH: "Keyword / target price alert",
       alSub: "Local preview (stored on-device only; automated channel pushes are not live yet).",
       alWordPh: "Keyword (e.g. xiaomi, coffee, milk)", alMaxPh: "Max RSD",
-      alAdd: "Save alert", alDel: "Delete",
+      alAdd: "Save", alDel: "Delete",
       alEmpty: "No saved alerts yet.", alMatchH: "Current matches ({n})",
       alNoMatch: "No matches in the current snapshot.", alNeedWord: "Enter at least 2 characters.",
     },
     tr: {
-      hdr: "Popustomat", back: "Market →",
+      hdr: "Popustomat", back: "← Market", karneNav: "Karne",
+      pageH1: "Market araçları",
+      pageSub: "43 zincirde sepet kıyasla, EAN barkod okut, 30 günlük indirim geçmişini doğrula ve yerel alarm kur.",
+      thLight: "Açık", thDark: "Koyu", thContrast: "Daha Net",
       foot: "Fiyat verisi: data.gov.rs (SODL) · Şube konumları: © OpenStreetMap contributors (ODbL).",
+      karneLink: "Haftalık zam karnesi →",
       cmpLink: "Ürünleri karşılaştır →",
-      tBasket: "🛒 Sepet", tBarcode: "📷 Barkod", tCheck: "🔎 İndirim", tAlarm: "🔔 Alarm",
-      gpsBtn: "📍 Yakınımdakiler", cityPh: "— Şehir seç —",
+      tBasket: "Sepet", tBarcode: "Barkod", tCheck: "İndirim", tAlarm: "Alarm",
+      gpsBtn: "Yakınımdakiler", cityPh: "— Şehir seç —",
       locNone: "Konum seçilmedi", locGps: "GPS (yalnız cihazda)", locCity: "Şehir: {c}",
       locDenied: "GPS izni verilmedi — şehir seç",
       locPrivacy: "GPS yalnız cihazında işlenir (sunucuya 0 bayt gider). Zincir/format fiyatı · şube stoğu değişebilir.",
@@ -116,16 +136,19 @@
       bkPreset: "Test sepeti (12)", bkClear: "Temizle",
       bkItemsH: "Sepetin ({n})", bkEmpty: "Sepet boş. Yukarıdan ürün ekle veya “Test sepeti (12)”ye bas.",
       bkRankH: "43 zincir sıralaması",
-      bkDisc: "Tüm ürünleri olan zincirler üstte; eksikli olanlarda eksik sayısı açıkça yazılır.",
-      bkMissing: "{n} eksik", bkFull: "tam sepet", bkNearest: "{d} · {f}",
+      bkDisc: "Tüm ürünleri olan zincirler üstte (en ucuzu yeşil); eksik ürünlü zincirler kehribar uyarıyla açıkça ayrılır.",
+      bkMissing: "{n} eksik", bkFull: "tam sepet", bkBest: "en ucuz · tam sepet",
+      bkDiff: "en ucuza +{d}", bkNearest: "{d} · {f}",
       bcH: "Kamera EAN barkod + yakın marketler",
       bcSub: "Raftaki barkodu okut veya 8–14 haneyi elle gir.",
-      bcPh: "ör. 8600037000312", bcGo: "EAN sorgula", bcCam: "Kamerayı aç",
+      bcPh: "ör. 8600037000312", bcGo: "EAN sorgula", bcCam: "Kamerayı aç", bcStop: "Kapat",
       bcNoCam: "Bu tarayıcı kamera/BarcodeDetector desteklemiyor — barkodu elle gir.",
       bcCamOn: "Kamerayı EAN barkoda tut…", bcCamDeny: "Kamera izni verilmedi — barkodu elle gir.",
       bcNotFound: "{e} barkodu mevcut kesitte bulunamadı.", bcNeedDigits: "8–14 haneli EAN barkod gir.",
       bcFoundMeta: "{n} zincir · zincir/format fiyatı, şube stoğu değişebilir",
-      bcSale: "indirim",
+      bcSale: "indirim", bcCheapest: "en ucuz",
+      bcRecallHead: "AB Safety Gate Geri Çağırma ({no}):",
+      bcRecallLink: "Resmî bildirim ↗",
       ckH: "Link yapıştır → İndirim geçmişi kontrolü",
       ckSub: "Gözlenen 30 günlük geçmişe göre olgusal kontrol (suçlama yok, tahmin yok).",
       ckPh: "Ürün linki (emmezeta.rs, gigatron.rs…) veya ürün adı yapıştır", ckGo: "Kontrol et",
@@ -141,16 +164,20 @@
       alH: "Kelime / hedef fiyat alarmı",
       alSub: "Yerel önizleme (yalnız cihazda tutulur; otomatik kanal bildirimi henüz açık değil).",
       alWordPh: "Anahtar kelime (ör. xiaomi, kahve, süt)", alMaxPh: "Maks RSD",
-      alAdd: "Alarm kaydet", alDel: "Sil",
+      alAdd: "Kaydet", alDel: "Sil",
       alEmpty: "Henüz kayıtlı alarm yok.", alMatchH: "Anlık eşleşmeler ({n})",
       alNoMatch: "Mevcut kesitte eşleşme yok.", alNeedWord: "En az 2 karakter gir.",
     },
     ru: {
-      hdr: "Popustomat", back: "Маркеты →",
+      hdr: "Popustomat", back: "← Маркеты", karneNav: "Отчёт",
+      pageH1: "Инструменты маркета",
+      pageSub: "Сравнение 43 сетей, сканер EAN, проверка 30-дневной истории скидок и локальные оповещения.",
+      thLight: "Светл.", thDark: "Тёмн.", thContrast: "Контр.",
       foot: "Данные о ценах: data.gov.rs (SODL) · Локации: © OpenStreetMap contributors (ODbL).",
+      karneLink: "Недельный отчёт →",
       cmpLink: "Сравнить товары →",
-      tBasket: "🛒 Корзина", tBarcode: "📷 Штрихкод", tCheck: "🔎 Скидка", tAlarm: "🔔 Оповещ.",
-      gpsBtn: "📍 Рядом со мной", cityPh: "— Выберите город —",
+      tBasket: "Корзина", tBarcode: "Штрихкод", tCheck: "Скидка", tAlarm: "Сигнал",
+      gpsBtn: "Рядом", cityPh: "— Выберите город —",
       locNone: "Локация не выбрана", locGps: "GPS (только устройство)", locCity: "Город: {c}",
       locDenied: "Нет доступа к GPS — выберите город",
       locPrivacy: "GPS обрабатывается только на устройстве (0 байт на сервер). Цена сети/формата · наличие в филиале может отличаться.",
@@ -160,16 +187,19 @@
       bkPreset: "Тест-корзина (12)", bkClear: "Очистить",
       bkItemsH: "Корзина ({n})", bkEmpty: "Корзина пуста. Добавьте товары выше или нажмите «Тест-корзина (12)».",
       bkRankH: "Рейтинг 43 сетей",
-      bkDisc: "Сначала сети со всеми товарами, ниже — с неполным совпадением и числом недостающих позиций.",
-      bkMissing: "нет {n}", bkFull: "все товары", bkNearest: "{d} · {f}",
+      bkDisc: "Сначала сети со всеми товарами (самая выгодная — зелёная), ниже — неполное совпадение с янтарной меткой.",
+      bkMissing: "нет {n}", bkFull: "все товары", bkBest: "дешевле всех · все товары",
+      bkDiff: "+{d} к лучшей", bkNearest: "{d} · {f}",
       bcH: "Камера EAN штрихкода + ближайшие сети",
       bcSub: "Сканируйте штрихкод с полки или введите 8–14 цифр вручную.",
-      bcPh: "напр. 8600037000312", bcGo: "Проверить EAN", bcCam: "Открыть камеру",
+      bcPh: "напр. 8600037000312", bcGo: "Проверить EAN", bcCam: "Открыть камеру", bcStop: "Закрыть",
       bcNoCam: "Браузер не поддерживает камеру/BarcodeDetector — введите код вручную.",
       bcCamOn: "Наведите камеру на штрихкод EAN…", bcCamDeny: "Доступ к камере отклонён — введите код вручную.",
       bcNotFound: "Штрихкод {e} не найден в текущем срезе.", bcNeedDigits: "Введите 8–14 цифр EAN.",
       bcFoundMeta: "{n} сетей · цена сети/формата, наличие в филиале может отличаться",
-      bcSale: "акция",
+      bcSale: "акция", bcCheapest: "дешевле всех",
+      bcRecallHead: "Отзыв товара (EU Safety Gate {no}):",
+      bcRecallLink: "Официальное уведомление ↗",
       ckH: "Вставьте ссылку → Проверка истории скидки",
       ckSub: "Проверка по фактам за 30 дней (без обвинений и догадок).",
       ckPh: "Вставьте ссылку на товар или название", ckGo: "Проверить",
@@ -193,12 +223,14 @@
 
   const state = {
     lang: "sr",
+    theme: "light",
     tab: "basket",
     sepetData: null,
     subeData: null,
     indeksData: null,
-    userLoc: null, // { lat, lon, mode: 'gps'|'city', cityName }
-    basket: {}, // { ean: qty }
+    recallData: null,
+    userLoc: null,
+    basket: {},
     alarms: [],
     camStream: null,
     camTimer: null,
@@ -215,11 +247,11 @@
   const fmtRsd = (n) => {
     const num = Number(n);
     if (!Number.isFinite(num)) return "—";
-    return num.toLocaleString("de-DE", { minimumFractionDigits: num % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " RSD";
+    return num.toLocaleString("de-DE", { minimumFractionDigits: num % 1 ? 2 : 0, maximumFractionDigits: 2 }) + "\u00A0RSD";
   };
   const fmtDist = (km) => {
     if (!Number.isFinite(km)) return "";
-    return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1).replace(".", ",") + " km";
+    return km < 1 ? Math.round(km * 1000) + "\u00A0m" : km.toFixed(1).replace(".", ",") + "\u00A0km";
   };
   const haversineKm = (lat1, lon1, lat2, lon2) => {
     const R = 6371;
@@ -255,7 +287,26 @@
     } catch (_) { return ""; }
   };
 
-  // Safe localStorage loaders
+  const applyTheme = (theme, persist) => {
+    let norm = theme;
+    if (norm === "raf" || norm === "kagit") norm = "light";
+    else if (norm === "crna" || norm === "grafit") norm = "dark";
+    else if (norm === "net") norm = "contrast";
+    if (norm !== "light" && norm !== "dark" && norm !== "contrast") norm = "light";
+    state.theme = norm;
+    document.documentElement.setAttribute("data-theme", norm);
+    const cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute("content", norm === "dark" ? "dark" : "light");
+    const m = $("meta-theme-color");
+    if (m) m.setAttribute("content", norm === "dark" ? "#111214" : (norm === "contrast" ? "#FFFFFF" : "#F3F1EB"));
+    document.querySelectorAll("[data-theme-set]").forEach((b) => {
+      b.setAttribute("aria-pressed", b.dataset.themeSet === norm ? "true" : "false");
+    });
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, norm); } catch (_) {}
+    }
+  };
+
   const loadBasket = () => {
     try {
       const obj = JSON.parse(localStorage.getItem(BASKET_STORAGE_NAME) || "{}");
@@ -309,6 +360,9 @@
     return t("bkNearest", { d: fmtDist(n.km), f: n.fmt || zid });
   };
 
+  const tagHtml = (kind, glyph, text) =>
+    `<span class="tag tag-${kind}"><span class="tag-dot" aria-hidden="true">${glyph}</span><span>${esc(text)}</span></span>`;
+
   const renderLoc = () => {
     const sel = $("city-sel");
     if (sel && state.subeData) {
@@ -320,13 +374,28 @@
       }
     }
     const st = $("loc-status");
-    if (st) {
-      if (!state.userLoc) { st.textContent = t("locNone"); st.className = "pill pill-neutral"; }
-      else if (state.userLoc.mode === "gps") { st.textContent = t("locGps"); st.className = "pill pill-ok"; }
-      else if (state.userLoc.mode === "denied") { st.textContent = t("locDenied"); st.className = "pill pill-warn"; }
-      else { st.textContent = t("locCity", { c: state.userLoc.cityName }); st.className = "pill pill-ok"; }
+    const stTxt = $("loc-status-txt");
+    if (st && stTxt) {
+      const dot = st.querySelector(".tag-dot");
+      if (!state.userLoc) {
+        st.className = "tag tag-info";
+        if (dot) dot.textContent = "i";
+        stTxt.textContent = t("locNone");
+      } else if (state.userLoc.mode === "gps") {
+        st.className = "tag tag-green";
+        if (dot) dot.textContent = "i";
+        stTxt.textContent = t("locGps");
+      } else if (state.userLoc.mode === "denied") {
+        st.className = "tag tag-amber";
+        if (dot) dot.textContent = "!";
+        stTxt.textContent = t("locDenied");
+      } else {
+        st.className = "tag tag-green";
+        if (dot) dot.textContent = "i";
+        stTxt.textContent = t("locCity", { c: state.userLoc.cityName });
+      }
     }
-    $("gps-btn").textContent = t("gpsBtn");
+    $("gps-btn-lbl").textContent = t("gpsBtn");
     $("loc-privacy").textContent = t("locPrivacy");
   };
 
@@ -337,12 +406,12 @@
     if (!q) { box.innerHTML = ""; return; }
     const hits = state.sepetData.urunler.filter((u) => fold(u.a + " " + u.m + " " + u.e).includes(q)).slice(0, 8);
     box.innerHTML = hits.map((u) => `
-      <div class="item-row">
+      <div class="line-row" style="border-top:var(--bw) solid var(--p-line);border-bottom:0">
         <div class="item-meta">
           <strong>${esc(u.a)}</strong>
-          <small>${esc([u.m, u.q, fmtRsd(u.min) + " – " + fmtRsd(u.max), u.n + "x"].filter(Boolean).join(" · "))}</small>
+          <small class="tnum">${esc([u.m, u.q, fmtRsd(u.min) + " – " + fmtRsd(u.max), u.n + "×"].filter(Boolean).join(" · "))}</small>
         </div>
-        <button type="button" class="btn btn-acc btn-sm" data-add-ean="${esc(u.e)}">+</button>
+        <button type="button" class="btn btn-acc btn-sm" data-add-ean="${esc(u.e)}" aria-label="${esc(u.a)} +">+</button>
       </div>
     `).join("");
     box.querySelectorAll("[data-add-ean]").forEach((btn) => {
@@ -360,12 +429,15 @@
     const rankBox = $("bk-ranking");
     const perfEl = $("bk-perf");
     const eans = Object.keys(state.basket);
-    if (!state.sepetData) { $("bk-items-h").textContent = t("bkItemsH", { n: 0 }); return; }
+    if (!state.sepetData) {
+      $("bk-items-h").textContent = t("bkItemsH", { n: 0 });
+      return;
+    }
     const byEan = new Map(state.sepetData.urunler.map((u) => [u.e, u]));
     const activeEans = eans.filter((e) => byEan.has(e) && state.basket[e] > 0);
     $("bk-items-h").textContent = t("bkItemsH", { n: activeEans.reduce((a, k) => a + state.basket[k], 0) });
     if (!activeEans.length) {
-      itemsBox.innerHTML = `<p class="sub" style="margin:0">${esc(t("bkEmpty"))}</p>`;
+      itemsBox.innerHTML = `<p class="empty-msg">${esc(t("bkEmpty"))}</p>`;
       rankBox.innerHTML = "";
       perfEl.textContent = "";
       return;
@@ -374,15 +446,15 @@
       const u = byEan.get(e);
       const q = state.basket[e];
       return `
-        <div class="item-row">
+        <div class="line-row">
           <div class="item-meta">
             <strong>${esc(u.a)}</strong>
-            <small>${esc(u.e)} · ${esc(fmtRsd(u.min))} min</small>
+            <small class="tnum">${esc(u.e)} · ${esc(fmtRsd(u.min))} min</small>
           </div>
           <div class="qty-box">
-            <button type="button" class="btn btn-ghost btn-sm" data-dec-ean="${esc(e)}">−</button>
+            <button type="button" class="qty-btn" data-dec-ean="${esc(e)}" aria-label="${esc(u.a)} −">−</button>
             <b>${q}</b>
-            <button type="button" class="btn btn-ghost btn-sm" data-inc-ean="${esc(e)}">+</button>
+            <button type="button" class="qty-btn" data-inc-ean="${esc(e)}" aria-label="${esc(u.a)} +">+</button>
           </div>
         </div>
       `;
@@ -405,7 +477,6 @@
       });
     });
 
-    // Compute total cost across all 43 chains & measure runtime
     const t0 = performance.now();
     const rows = state.sepetData.zincirler.map((z) => {
       let total = 0, found = 0;
@@ -436,17 +507,29 @@
     const ms = performance.now() - t0;
     perfEl.textContent = `${rows.length}/${state.sepetData.zincirler.length} · ${ms.toFixed(1)} ms`;
 
+    const bestFull = rows.find((r) => r.missing === 0);
     const shown = rows.slice(0, 15);
     rankBox.innerHTML = shown.map((r, idx) => {
       const distTxt = nearestTag(r.id);
-      const cov = r.missing === 0
-        ? `<span class="pill pill-ok">${esc(t("bkFull"))}</span>`
-        : `<span class="pill pill-warn">${esc(t("bkMissing", { n: r.missing }))}</span>`;
+      const isBest = idx === 0 && r.missing === 0;
+      const isMiss = r.missing > 0;
+      const badge = isBest
+        ? tagHtml("green", "i", t("bkBest"))
+        : (isMiss
+          ? tagHtml("amber", "!", t("bkMissing", { n: r.missing }))
+          : tagHtml("green", "i", t("bkFull")));
+      const diffTxt = (!isBest && !isMiss && bestFull && r.total > bestFull.total + 0.5)
+        ? t("bkDiff", { d: fmtRsd(r.total - bestFull.total) })
+        : "";
       return `
-        <div class="rank-row${idx === 0 && r.missing === 0 ? " is-best" : ""}">
+        <div class="rank-row${isBest ? " is-best" : ""}${isMiss ? " is-miss" : ""}">
           <div class="rank-left">
-            <strong>#${idx + 1} · ${esc(r.ad)}</strong>
-            <small>${cov}${distTxt ? " · " + esc(distTxt) : ""}</small>
+            <strong class="tnum">${idx + 1}. ${esc(r.ad)}</strong>
+            <div class="rank-sub">
+              ${badge}
+              ${diffTxt ? `<span class="tnum">${esc(diffTxt)}</span>` : ""}
+              ${distTxt ? `<span class="tnum">${esc(distTxt)}</span>` : ""}
+            </div>
           </div>
           <div class="rank-right">
             <b>${esc(fmtRsd(r.total))}</b>
@@ -457,7 +540,34 @@
     }).join("");
   };
 
-  // Tab 2: Camera EAN + Nearest Chain Lookup
+  // Tab 2: Camera EAN + Nearest Chain Lookup + Safety Gate Recall Check
+  const setBcMsg = (kind, glyph, text) => {
+    const wrap = $("bc-msg-wrap");
+    if (!wrap) return;
+    if (!text) { wrap.hidden = true; wrap.innerHTML = ""; return; }
+    wrap.hidden = false;
+    wrap.innerHTML = `<div class="sig-bar sig-${kind}"><span class="sig-dot" aria-hidden="true">${glyph}</span><div>${esc(text)}</div></div>`;
+  };
+
+  const renderBcRecall = (ean) => {
+    const box = $("bc-recall");
+    if (!box) return;
+    const hit = state.recallData && state.recallData.by_ean && state.recallData.by_ean[ean];
+    if (!hit) { box.hidden = true; box.innerHTML = ""; return; }
+    const safeUrl = (typeof hit.url === "string" && hit.url.startsWith("https://")) ? hit.url : "";
+    const detail = [hit.marka, hit.urun, hit.risk, hit.duzey, hit.tarih].filter(Boolean).join(" · ");
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="sig-bar sig-red">
+        <span class="sig-dot" aria-hidden="true">!</span>
+        <div>
+          <strong>${esc(t("bcRecallHead", { no: hit.olay_no || "EU" }))}</strong> ${esc(detail)}
+          ${safeUrl ? ` <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:800;white-space:nowrap">${esc(t("bcRecallLink"))}</a>` : ""}
+        </div>
+      </div>
+    `;
+  };
+
   const stopCamera = () => {
     if (state.camTimer) { clearInterval(state.camTimer); state.camTimer = null; }
     if (state.camStream) {
@@ -466,18 +576,20 @@
     }
     $("bc-cam-box").hidden = true;
   };
+
   const lookupEan = async (raw) => {
     const ean = String(raw || "").replace(/\D+/g, "");
-    const msg = $("bc-msg");
     const box = $("bc-results");
     if (!/^\d{8,14}$/.test(ean)) {
-      msg.textContent = t("bcNeedDigits");
+      renderBcRecall("");
+      setBcMsg("amber", "!", t("bcNeedDigits"));
       box.innerHTML = "";
       return;
     }
     $("bc-input").value = ean;
+    renderBcRecall(ean);
+
     let offers = null, title = ean, brand = "";
-    // 1. Fast path in sepet.json
     if (state.sepetData) {
       const hit = state.sepetData.urunler.find((u) => u.e === ean);
       if (hit) {
@@ -489,7 +601,6 @@
         }));
       }
     }
-    // 2. Fallback to static shard ./barkod/<prefix>.json (adaptive 7->3 digits matching ihrac.py)
     if (!offers) {
       for (const prefix of [ean.slice(0, 7), ean.slice(0, 6), ean.slice(0, 5), ean.slice(0, 4), ean.slice(0, 3)]) {
         try {
@@ -511,29 +622,34 @@
       }
     }
     if (!offers || !offers.length) {
-      msg.textContent = t("bcNotFound", { e: ean });
+      setBcMsg("amber", "!", t("bcNotFound", { e: ean }));
       box.innerHTML = "";
       return;
     }
     offers.sort((a, b) => a.price - b.price);
-    msg.textContent = `${brand ? brand + " · " : ""}${title} — ${t("bcFoundMeta", { n: offers.length })}`;
+    setBcMsg("green", "i", `${brand ? brand + " · " : ""}${title} — ${t("bcFoundMeta", { n: offers.length })}`);
     box.innerHTML = offers.map((o, i) => {
       const distTxt = nearestTag(o.zid);
+      const isBest = i === 0;
       return `
-        <div class="rank-row${i === 0 ? " is-best" : ""}">
+        <div class="rank-row${isBest ? " is-best" : ""}" style="${i === 0 ? "border-top:var(--bw) solid var(--p-line)" : ""}">
           <div class="rank-left">
-            <strong>#${i + 1} · ${esc(o.ad)}${o.fmt && o.fmt !== o.ad ? " · " + esc(o.fmt) : ""}</strong>
-            <small>${o.sale ? `<span class="pill pill-ok">${esc(t("bcSale"))}</span>` : ""}${distTxt ? " " + esc(distTxt) : ""}</small>
+            <strong class="tnum">${i + 1}. ${esc(o.ad)}${o.fmt && o.fmt !== o.ad ? " · " + esc(o.fmt) : ""}</strong>
+            <div class="rank-sub">
+              ${isBest ? tagHtml("green", "i", t("bcCheapest")) : ""}
+              ${o.sale ? tagHtml("green", "i", t("bcSale")) : ""}
+              ${distTxt ? `<span class="tnum">${esc(distTxt)}</span>` : ""}
+            </div>
           </div>
           <div class="rank-right"><b>${esc(fmtRsd(o.price))}</b></div>
         </div>
       `;
     }).join("");
   };
+
   const startCamera = async () => {
-    const msg = $("bc-msg");
     if (!("BarcodeDetector" in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      msg.textContent = t("bcNoCam");
+      setBcMsg("amber", "!", t("bcNoCam"));
       return;
     }
     try {
@@ -543,7 +659,7 @@
       video.srcObject = state.camStream;
       await video.play();
       $("bc-cam-box").hidden = false;
-      msg.textContent = t("bcCamOn");
+      setBcMsg("info", "i", t("bcCamOn"));
       state.camTimer = setInterval(async () => {
         try {
           const codes = await detector.detect(video);
@@ -555,7 +671,7 @@
       }, 350);
     } catch (_) {
       stopCamera();
-      msg.textContent = t("bcCamDeny");
+      setBcMsg("amber", "!", t("bcCamDeny"));
     }
   };
 
@@ -574,20 +690,27 @@
       hit = state.indeksData.kayitlar.find((k) => fold(k.a + " " + k.id).includes(q));
     }
     if (!hit) {
-      out.innerHTML = `<div class="verdict-box neutral"><strong>${esc(t("ckInsuf"))}</strong><p class="sub" style="margin:0">${esc(t("ckNotInDb"))}</p></div>`;
+      out.innerHTML = `
+        <div class="sig-bar sig-info">
+          <span class="sig-dot" aria-hidden="true">i</span>
+          <div><strong>${esc(t("ckInsuf"))}:</strong> ${esc(t("ckNotInDb"))}</div>
+        </div>`;
       return;
     }
-    const cls = hit.d === "gercek_indirim" ? "ok" : (hit.d === "dogrulanmadi" ? "warn" : "neutral");
+    const kind = hit.d === "gercek_indirim" ? "green" : (hit.d === "dogrulanmadi" ? "amber" : "info");
+    const glyph = kind === "amber" ? "!" : "i";
     const lbl = hit.d === "gercek_indirim" ? t("ckReal") : (hit.d === "dogrulanmadi" ? t("ckUnv") : t("ckInsuf"));
     const reason = hit.s ? t("ckReason_" + hit.s) : "";
     const rng = (hit.lo != null && hit.hi != null) ? t("ckRange", { lo: fmtRsd(hit.lo), hi: fmtRsd(hit.hi) }) : "";
     out.innerHTML = `
-      <div class="verdict-box ${cls}">
-        <div><span class="pill pill-${cls === "ok" ? "ok" : (cls === "warn" ? "warn" : "neutral")}">${esc(lbl)}</span></div>
-        <strong>${esc(hit.a)}</strong>
-        <div class="sub" style="margin:0">${esc(hit.m)} · <b>${esc(fmtRsd(hit.f))}</b>${hit.y ? " · −" + hit.y + "%" : ""}</div>
-        <div class="sub" style="margin:0">${esc([t("ckDays", { g: hit.g }), rng].filter(Boolean).join(" · "))}</div>
-        ${reason ? `<p style="margin:0;font-size:13px">${esc(reason)}</p>` : ""}
+      <div class="sig-bar sig-${kind}">
+        <span class="sig-dot" aria-hidden="true">${glyph}</span>
+        <div style="min-width:0;display:flex;flex-direction:column;gap:4px">
+          <div><strong>${esc(lbl)}</strong> · ${esc(hit.a)}</div>
+          <div class="tnum" style="font-size:12.5px">${esc(hit.m)} · <strong>${esc(fmtRsd(hit.f))}</strong>${hit.y ? ` · <span style="white-space:nowrap">−${hit.y}%</span>` : ""}</div>
+          <div class="tnum" style="font-size:12px">${esc([t("ckDays", { g: hit.g }), rng].filter(Boolean).join(" · "))}</div>
+          ${reason ? `<div style="font-size:12.5px">${esc(reason)}</div>` : ""}
+        </div>
       </div>
     `;
   };
@@ -597,15 +720,15 @@
     const listBox = $("al-list");
     const matchBox = $("al-matches");
     if (!state.alarms.length) {
-      listBox.innerHTML = `<p class="sub" style="margin:0">${esc(t("alEmpty"))}</p>`;
+      listBox.innerHTML = `<p class="empty-msg">${esc(t("alEmpty"))}</p>`;
       $("al-match-h").textContent = t("alMatchH", { n: 0 });
       matchBox.innerHTML = "";
       return;
     }
     listBox.innerHTML = state.alarms.map((a, i) => `
-      <div class="item-row">
+      <div class="line-row">
         <div class="item-meta">
-          <strong>${esc(a.word)}${a.max ? " · ≤ " + esc(fmtRsd(a.max)) : ""}</strong>
+          <strong class="tnum">${esc(a.word)}${a.max ? " · ≤\u00A0" + esc(fmtRsd(a.max)) : ""}</strong>
           <small>${esc(a.ch.toUpperCase())}</small>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" data-del-alarm="${i}">${esc(t("alDel"))}</button>
@@ -641,11 +764,11 @@
     $("al-match-h").textContent = t("alMatchH", { n: matches.length });
     matchBox.innerHTML = matches.length
       ? matches.map((m) => `
-          <div class="item-row">
+          <div class="line-row">
             <div class="item-meta"><strong>${esc(m.a)}</strong><small>${esc(m.m)}</small></div>
-            <b style="font-variant-numeric:tabular-nums;white-space:nowrap">${esc(fmtRsd(m.f))}</b>
+            <strong class="tnum" style="white-space:nowrap">${esc(fmtRsd(m.f))}</strong>
           </div>`).join("")
-      : `<p class="sub" style="margin:0">${esc(t("alNoMatch"))}</p>`;
+      : `<p class="empty-msg">${esc(t("alNoMatch"))}</p>`;
   };
 
   const applyLang = (lang) => {
@@ -657,6 +780,12 @@
     });
     $("hdr-title").textContent = t("hdr");
     $("back-mkt").textContent = t("back");
+    $("karne-link").textContent = t("karneNav");
+    $("page-h1").textContent = t("pageH1");
+    $("page-sub").textContent = t("pageSub");
+    $("th-light").textContent = t("thLight");
+    $("th-dark").textContent = t("thDark");
+    $("th-contrast").textContent = t("thContrast");
     $("tab-basket").textContent = t("tBasket");
     $("tab-barcode").textContent = t("tBarcode");
     $("tab-check").textContent = t("tCheck");
@@ -673,6 +802,7 @@
     $("bc-input").placeholder = t("bcPh");
     $("bc-lookup").textContent = t("bcGo");
     $("bc-cam-btn").textContent = t("bcCam");
+    $("bc-cam-stop").textContent = t("bcStop");
     $("ck-h").textContent = t("ckH");
     $("ck-sub").textContent = t("ckSub");
     $("ck-input").placeholder = t("ckPh");
@@ -682,10 +812,9 @@
     $("al-word").placeholder = t("alWordPh");
     $("al-max").placeholder = t("alMaxPh");
     $("al-add").textContent = t("alAdd");
-    const fn = $("foot-note");
-    if (fn) {
-      fn.innerHTML = `${esc(t("foot"))} <a href="../uporedi/index.html">${esc(t("cmpLink"))}</a>`;
-    }
+    $("foot-attr").textContent = t("foot");
+    $("foot-karne").textContent = t("karneLink");
+    $("foot-cmp").textContent = t("cmpLink");
     renderLoc();
     renderBasket();
     renderAlarms();
@@ -709,9 +838,31 @@
         applyLang(b.dataset.lang);
       });
     });
+    document.querySelectorAll("[data-theme-set]").forEach((b) => {
+      b.addEventListener("click", () => applyTheme(b.dataset.themeSet, true));
+    });
     document.querySelectorAll("[data-tab]").forEach((b) => {
       b.addEventListener("click", () => switchTab(b.dataset.tab));
     });
+    const tablist = $("tool-tablist");
+    if (tablist) {
+      tablist.addEventListener("keydown", (e) => {
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx < 0) return;
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          next.focus();
+          next.click();
+        }
+      });
+    }
+
     $("gps-btn").addEventListener("click", () => {
       if (!navigator.geolocation) {
         state.userLoc = { mode: "denied" };
@@ -784,20 +935,24 @@
 
   const init = async () => {
     let savedLang = "sr";
+    let savedTheme = document.documentElement.getAttribute("data-theme") || "light";
     try { savedLang = localStorage.getItem("popustomat_dil") || "sr"; } catch (_) {}
+    applyTheme(savedTheme, false);
     state.basket = loadBasket();
     state.alarms = loadAlarms();
     bind();
     applyLang(savedLang);
 
-    const [sepetRes, subeRes, idxRes] = await Promise.allSettled([
+    const [sepetRes, subeRes, idxRes, recRes] = await Promise.allSettled([
       fetch("./sepet.json").then((r) => r.ok ? r.json() : null),
       fetch("./subeler_rs.json").then((r) => r.ok ? r.json() : null),
       fetch("../indirim_kontrol_indeks.json").then((r) => r.ok ? r.json() : null),
+      fetch("./geri_cagirma.json").then((r) => r.ok ? r.json() : null),
     ]);
     state.sepetData = sepetRes.status === "fulfilled" ? sepetRes.value : null;
     state.subeData = subeRes.status === "fulfilled" ? subeRes.value : null;
     state.indeksData = idxRes.status === "fulfilled" ? idxRes.value : null;
+    state.recallData = recRes.status === "fulfilled" ? recRes.value : null;
 
     if (state.subeData) {
       let savedCity = "";

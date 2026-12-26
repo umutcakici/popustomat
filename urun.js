@@ -1,26 +1,33 @@
 (() => {
 const PAGE=window.POP_PAGE||{},TL=window.POP_TL||{},D=document,$=s=>D.getElementById(s),$$=s=>D.querySelectorAll(s);
 const THEMES = ["dark", "light", "kagit"];
+const UI_THEMES = ["light", "dark", "contrast"];
 const THEME_KEY = "popustomat_gorunum";
-const TM={"dark":"#161717","light":"#ffffff","kagit":"#f7f5f0"},themeBtn=$("theme-btn"),img=$("pdp-main-img"),sw=$("theme-sw");
+const TM=Object.assign({},{"dark":"#161717","light":"#ffffff","kagit":"#f7f5f0"},{light:"#f3f1eb",dark:"#111214",contrast:"#ffffff"}),themeBtn=$("theme-btn"),img=$("pdp-main-img"),sw=$("theme-sw");
 window.POP_TL=TL;window.POP_PAGE=PAGE;
 const isLight = (th) => th === "light" || th === "kagit";
-const norm=v=>v==="raf"?"kagit":(v==="crna"||v==="grafit")?"dark":THEMES.includes(v)?v:"";
-if(sw)sw.innerHTML=THEMES.map(x=>'<button type="button" class="theme-dot" data-theme-pick="'+x+'" aria-label="'+(TL[x]||x)+'"></button>').join("");
+const norm=v=>v==="raf"?"kagit":(v==="crna"||v==="grafit")?"dark":(v==="contrast"||THEMES.includes(v))?v:"";
+if(sw)sw.innerHTML=UI_THEMES.map(x=>'<button type="button" class="theme-opt" data-theme-pick="'+x+'" aria-label="'+(TL[x]||x)+'">'+(TL[x]||x)+'</button>').join("");
 let theme="light";
-try{const x=norm(localStorage.getItem(THEME_KEY));if(x)theme=x;}catch(_){}
+try{
+const x=norm(localStorage.getItem(THEME_KEY)||localStorage.getItem("popustomat_kuhinja_theme"));
+if(x)theme=x;
+if(localStorage.getItem("popustomat_daha_net")==="1"&&theme!=="dark")theme="contrast";
+}catch(_){}
 const apply=th=>{
-theme=norm(th)||"light";D.documentElement.dataset.theme=theme;
+theme=norm(th)||"light";
+D.documentElement.dataset.theme=theme;
+D.documentElement.setAttribute("data-contrast",theme==="contrast"?"high":"normal");
 const m=D.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",TM[theme]||TM.light);
 if(themeBtn){themeBtn.textContent=TL[theme]||theme;themeBtn.dataset.activeTheme=theme;}
-$$("[data-theme-pick]").forEach(b=>{const on=b.dataset.themePick===theme;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
-if(img&&img.dataset.gd){const n=(isLight(theme)?img.dataset.gf:img.dataset.gd)||img.dataset.gf||img.dataset.gd||"";if(n&&img.getAttribute("src")!==n)img.setAttribute("src",n);}
+$$("[data-theme-pick]").forEach(b=>{const p=b.dataset.themePick;const on=p===theme||(theme==="kagit"&&p==="light");b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
+if(img&&img.dataset.gd){const lightImg=(isLight(theme)?img.dataset.gf:img.dataset.gd);const n=(theme==="contrast"?img.dataset.gf:lightImg)||img.dataset.gf||img.dataset.gd||"";if(n&&img.getAttribute("src")!==n)img.setAttribute("src",n);}
 if(window.popTgSyncTheme)window.popTgSyncTheme();
 };
 apply(theme);
-if(themeBtn)themeBtn.addEventListener("click",()=>saveTh(THEMES[(THEMES.indexOf(theme)+1)%THEMES.length]));
+if(themeBtn)themeBtn.addEventListener("click",()=>{const idx=UI_THEMES.indexOf(theme==="kagit"?"light":theme);saveTh(UI_THEMES[(idx+1)%UI_THEMES.length]);});
 $$("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>{const p=norm(b.dataset.themePick);if(p)saveTh(p);}));
-function saveTh(t){apply(t);try{localStorage.setItem(THEME_KEY,theme);}catch(_){}}
+function saveTh(t){apply(t);try{localStorage.setItem(THEME_KEY,theme);localStorage.setItem("popustomat_daha_net",theme==="contrast"?"1":"0");}catch(_){}}
 const AK=new Set(["yt", "ig", "tt", "fb", "rd", "tg", "vb", "wa", "g", "x"]),ck=v=>{const s=String(v||"").trim().toLowerCase();return AK.has(s)?s:"";};
 const qs=new URLSearchParams(location.search),g=(qs.get("g")||"").slice(0,24);
 let k=ck(qs.get("k"));
@@ -49,7 +56,7 @@ if(window.popustomatDil){window.popustomatDil(l);return;}
 const sc=D.createElement("script");sc.src = "../../dil.js";sc.onload=()=>{if(window.popustomatDil)window.popustomatDil(l);};D.head.appendChild(sc);
 };
 if(ds){
-ds.innerHTML=DL.map(l=>'<option value="'+l+'">🌐 '+l.toUpperCase()+"</option>").join("");ds.value=NL;
+ds.innerHTML=DL.map(l=>'<option value="'+l+'">'+l.toUpperCase()+"</option>").join("");ds.value=NL;
 if(w&&w!==NL&&DL.includes(w)){ds.value=w;dilYukle(w);}
 ds.addEventListener("change",()=>{const l=ds.value;try{localStorage.setItem("popustomat_dil",l);if(PAGE.ulke==="rs"||PAGE.ulke==="ru")localStorage.setItem("popustomat_country",l==="ru"?"ru":"rs");}catch(_){}dilYukle(l);});
 }
@@ -59,7 +66,7 @@ const syncCd=()=>{
 if(!cd||!Number.isFinite(em))return false;
 const df=em-Date.now();if(df<=0||df>604800000){cd.hidden=true;return false;}
 const s=Math.floor(df/1000);
-cd.textContent=s<=86400?"⏱ "+p2(Math.floor(s/3600))+":"+p2(Math.floor((s%3600)/60))+":"+p2(s%60):"⏱ "+Math.floor(s/86400)+"d "+p2(Math.floor((s%86400)/3600))+"h";
+cd.textContent=s<=86400?p2(Math.floor(s/3600))+":"+p2(Math.floor((s%3600)/60))+":"+p2(s%60):Math.floor(s/86400)+"d "+p2(Math.floor((s%86400)/3600))+"h";
 cd.classList.toggle("urgent",s<=86400);cd.hidden=false;return true;
 };
 if(syncCd()){const iv=setInterval(()=>{if(!syncCd())clearInterval(iv);},1000);}
@@ -70,7 +77,7 @@ $$("a.ctx-join,a.ctx-pill").forEach(el=>el.addEventListener("click",()=>sendPing
 $$(".copy-btn").forEach(b=>b.addEventListener("click",()=>{
 const code=b.dataset.code||"";if(code&&navigator.clipboard)navigator.clipboard.writeText(code).catch(()=>{});
 phTrack("coupon_copy",{kaynak:PAGE.kaynak||"",urun_id:PAGE.id||"",ulke:PAGE.ulke||"rs",kanal:k||"direct",kod:code});
-const o=b.textContent;b.textContent=PAGE.copied_label||"✓";setTimeout(()=>{b.textContent=o;},1600);
+const o=b.textContent;b.textContent=PAGE.copied_label||"OK";setTimeout(()=>{b.textContent=o;},1600);
 }));
 if(Array.isArray(PAGE.gecmis)&&PAGE.gecmis.length>=2){const gs=D.createElement("script");gs.src="../../grafik.js";D.head.appendChild(gs);}
 if(PAGE.shop_detay&&!PAGE.bitti){
@@ -83,22 +90,22 @@ const todayIso=()=>{const d=new Date(),p2=n=>(n<10?"0":"")+n;return d.getFullYea
 const curLg=()=>((ds&&ds.value)||PAGE.dil||"sr");
 const loc=(o,fb)=>{if(!o)return fb||"";if(typeof o==="string")return o;const lg=curLg();const ml=(lg==="hr"||lg==="bs"||lg==="me")?"sr":lg;return o[lg]||o[ml]||o.sr||o.en||fb||"";};
 const S_TXT={
-sr:{pr:"Ekstra popusti",pa:"Načini plaćanja",inf:"Podaci o prodavnici",ch:"Popustomat provera",ht:"Dodirni kategoriju za detalje",tr:"30-dnevno praćenje cena",go:"U prodavnicu →",cl:"Zatvori",ok:"Praćenje",tm:"Uslovi ↗",sh:"Dostava i povrat ↗",vl:"Važi do {d}"},
-hr:{pr:"Dodatni popusti",pa:"Načini plaćanja",inf:"Podaci o trgovini",ch:"Popustomat provjera",ht:"Dodirni kategoriju za detalje",tr:"30-dnevno praćenje cijena",go:"U trgovinu →",cl:"Zatvori",ok:"Praćenje",tm:"Uvjeti ↗",sh:"Dostava i povrat ↗",vl:"Vrijedi do {d}"},
-bs:{pr:"Ekstra popusti",pa:"Načini plaćanja",inf:"Podaci o prodavnici",ch:"Popustomat provjera",ht:"Dodirni kategoriju za detalje",tr:"30-dnevno praćenje cijena",go:"U prodavnicu →",cl:"Zatvori",ok:"Praćenje",tm:"Uslovi ↗",sh:"Dostava i povrat ↗",vl:"Važi do {d}"},
-me:{pr:"Ekstra popusti",pa:"Načini plaćanja",inf:"Podaci o prodavnici",ch:"Popustomat provjera",ht:"Dodirni kategoriju za detalje",tr:"30-dnevno praćenje cijena",go:"U prodavnicu →",cl:"Zatvori",ok:"Praćenje",tm:"Uslovi ↗",sh:"Dostava i povrat ↗",vl:"Važi do {d}"},
-sl:{pr:"Dodatni popusti",pa:"Načini plačila",inf:"Podatki o trgovini",ch:"Popustomat preverjanje",ht:"Tapni kategorijo za podrobnosti",tr:"30-dnevno spremljanje cen",go:"V trgovino →",cl:"Zapri",ok:"Sledenje",tm:"Pogoji ↗",sh:"Dostava in vračilo ↗",vl:"Velja do {d}"},
-mk:{pr:"Дополнителни попусти",pa:"Начини на плаќање",inf:"Информации за продавница",ch:"Popustomat проверка",ht:"Допри категорија за детали",tr:"30-дневно следење цени",go:"Во продавница →",cl:"Затвори",ok:"Следење",tm:"Услови ↗",sh:"Достава и враќање ↗",vl:"Важи до {d}"},
-bg:{pr:"Допълнителни оферти",pa:"Начини на плащане",inf:"Данни за магазина",ch:"Popustomat проверка",ht:"Докосни категория за детайли",tr:"30-дневно следене на цени",go:"Към магазина →",cl:"Затвори",ok:"Следене",tm:"Условия ↗",sh:"Доставка и връщане ↗",vl:"Валидно до {d}"},
-ro:{pr:"Oferte extra",pa:"Metode de plată",inf:"Detalii magazin",ch:"Verificare Popustomat",ht:"Atinge o categorie pentru detalii",tr:"Monitorizare preț 30 zile",go:"Spre magazin →",cl:"Închide",ok:"Verificat",tm:"Termeni ↗",sh:"Livrare și retur ↗",vl:"Valabil până la {d}"},
-el:{pr:"Επιπλέον προσφορές",pa:"Τρόποι πληρωμής",inf:"Στοιχεία καταστήματος",ch:"Έλεγχος Popustomat",ht:"Πατήστε κατηγορία για λεπτομέρειες",tr:"Παρακολούθηση τιμής 30 ημ.",go:"Στο κατάστημα →",cl:"Κλείσιμο",ok:"Έλεγχος",tm:"Όροι ↗",sh:"Αποστολή & επιστροφή ↗",vl:"Έως {d}"},
-tr:{pr:"Ekstra kampanyalar",pa:"Ödeme yöntemleri",inf:"Mağaza bilgileri",ch:"Popustomat kontrolü",ht:"Detay için kategoriye dokun",tr:"30 günlük fiyat takibi",go:"Mağazaya git →",cl:"Kapat",ok:"Takip",tm:"Koşullar ↗",sh:"Kargo ve iade ↗",vl:"{d} tarihine kadar"},
-en:{pr:"Extra perks",pa:"Payment methods",inf:"Store information",ch:"Popustomat check",ht:"Tap a category for details",tr:"30-day price tracking",go:"Go to shop →",cl:"Close",ok:"Tracked",tm:"Terms ↗",sh:"Shipping & returns ↗",vl:"Valid until {d}"},
-ru:{pr:"Доп. скидки",pa:"Способы оплаты",inf:"О магазине",ch:"Проверка Popustomat",ht:"Нажмите на раздел для деталей",tr:"Отслеживание цены 30 дн.",go:"В магазин →",cl:"Закрыть",ok:"Проверка",tm:"Условия ↗",sh:"Доставка и возврат ↗",vl:"До {d}"}
+sr:{pr:"Ekstra popusti",pa:"Načini plaćanja",inf:"Podaci o prodavnici",ch:"Popustomat provera",ht:"Dodirni kategoriju za detalje",tr:"30-dnevno praćenje cena",go:"U prodavnicu →",cl:"Zatvori",ok:"Praćenje",tm:"Uslovi ↗",sh:"Dostava i povrat ↗",vl:"Važi do {d}",ad:"Adresa",em:"E-pošta",ph:"Telefon",hr:"Radno vreme",lk:"Link",rt:"Povrat",dt:"Provera"},
+hr:{pr:"Dodatni popusti",pa:"Načini plaćanja",inf:"Podaci o trgovini",ch:"Popustomat provjera",ht:"Dodirni kategoriju za detalje",tr:"30-dnevno praćenje cijena",go:"U trgovinu →",cl:"Zatvori",ok:"Praćenje",tm:"Uvjeti ↗",sh:"Dostava i povrat ↗",vl:"Vrijedi do {d}",ad:"Adresa",em:"E-pošta",ph:"Telefon",hr:"Radno vrijeme",lk:"Link",rt:"Povrat",dt:"Provjera"},
+bs:{pr:"Ekstra popusti",pa:"Načini plaćanja",inf:"Podaci o prodavnici",ch:"Popustomat provjera",ht:"Dodirni kategoriju za detalje",tr:"30-dnevno praćenje cijena",go:"U prodavnicu →",cl:"Zatvori",ok:"Praćenje",tm:"Uslovi ↗",sh:"Dostava i povrat ↗",vl:"Važi do {d}",ad:"Adresa",em:"E-pošta",ph:"Telefon",hr:"Radno vrijeme",lk:"Link",rt:"Povrat",dt:"Provjera"},
+me:{pr:"Ekstra popusti",pa:"Načini plaćanja",inf:"Podaci o prodavnici",ch:"Popustomat provjera",ht:"Dodirni kategoriju za detalje",tr:"30-dnevno praćenje cijena",go:"U prodavnicu →",cl:"Zatvori",ok:"Praćenje",tm:"Uslovi ↗",sh:"Dostava i povrat ↗",vl:"Važi do {d}",ad:"Adresa",em:"E-pošta",ph:"Telefon",hr:"Radno vrijeme",lk:"Link",rt:"Povrat",dt:"Provjera"},
+sl:{pr:"Dodatni popusti",pa:"Načini plačila",inf:"Podatki o trgovini",ch:"Popustomat preverjanje",ht:"Tapni kategorijo za podrobnosti",tr:"30-dnevno spremljanje cen",go:"V trgovino →",cl:"Zapri",ok:"Sledenje",tm:"Pogoji ↗",sh:"Dostava in vračilo ↗",vl:"Velja do {d}",ad:"Naslov",em:"E-pošta",ph:"Telefon",hr:"Delovni čas",lk:"Povezava",rt:"Vračilo",dt:"Preverjeno"},
+mk:{pr:"Дополнителни попусти",pa:"Начини на плаќање",inf:"Информации за продавница",ch:"Popustomat проверка",ht:"Допри категорија за детали",tr:"30-дневно следење цени",go:"Во продавница →",cl:"Затвори",ok:"Следење",tm:"Услови ↗",sh:"Достава и враќање ↗",vl:"Важи до {d}",ad:"Адреса",em:"Е-пошта",ph:"Телефон",hr:"Работно време",lk:"Линк",rt:"Враќање",dt:"Проверка"},
+bg:{pr:"Допълнителни оферти",pa:"Начини на плащане",inf:"Данни за магазина",ch:"Popustomat проверка",ht:"Докосни категория за детайли",tr:"30-дневно следене на цени",go:"Към магазина →",cl:"Затвори",ok:"Следене",tm:"Условия ↗",sh:"Доставка и връщане ↗",vl:"Валидно до {d}",ad:"Адрес",em:"Имейл",ph:"Телефон",hr:"Работно време",lk:"Връзка",rt:"Връщане",dt:"Проверка"},
+ro:{pr:"Oferte extra",pa:"Metode de plată",inf:"Detalii magazin",ch:"Verificare Popustomat",ht:"Atinge o categorie pentru detalii",tr:"Monitorizare preț 30 zile",go:"Spre magazin →",cl:"Închide",ok:"Verificat",tm:"Termeni ↗",sh:"Livrare și retur ↗",vl:"Valabil până la {d}",ad:"Adresă",em:"Email",ph:"Telefon",hr:"Program",lk:"Link",rt:"Retur",dt:"Verificat"},
+el:{pr:"Επιπλέον προσφορές",pa:"Τρόποι πληρωμής",inf:"Στοιχεία καταστήματος",ch:"Έλεγχος Popustomat",ht:"Πατήστε κατηγορία για λεπτομέρειες",tr:"Παρακολούθηση τιμής 30 ημ.",go:"Στο κατάστημα →",cl:"Κλείσιμο",ok:"Έλεγχος",tm:"Όροι ↗",sh:"Αποστολή & επιστροφή ↗",vl:"Έως {d}",ad:"Διεύθυνση",em:"Email",ph:"Τηλέφωνο",hr:"Ωράριο",lk:"Σύνδεσμος",rt:"Επιστροφή",dt:"Έλεγχος"},
+tr:{pr:"Ekstra kampanyalar",pa:"Ödeme yöntemleri",inf:"Mağaza bilgileri",ch:"Popustomat kontrolü",ht:"Detay için kategoriye dokun",tr:"30 günlük fiyat takibi",go:"Mağazaya git →",cl:"Kapat",ok:"Takip",tm:"Koşullar ↗",sh:"Kargo ve iade ↗",vl:"{d} tarihine kadar",ad:"Adres",em:"E-posta",ph:"Telefon",hr:"Saatler",lk:"Bağlantı",rt:"İade",dt:"Kontrol"},
+en:{pr:"Extra perks",pa:"Payment methods",inf:"Store information",ch:"Popustomat check",ht:"Tap a category for details",tr:"30-day price tracking",go:"Go to shop →",cl:"Close",ok:"Tracked",tm:"Terms ↗",sh:"Shipping & returns ↗",vl:"Valid until {d}",ad:"Address",em:"Email",ph:"Phone",hr:"Hours",lk:"Link",rt:"Returns",dt:"Checked"},
+ru:{pr:"Доп. скидки",pa:"Способы оплаты",inf:"О магазине",ch:"Проверка Popustomat",ht:"Нажмите на раздел для деталей",tr:"Отслеживание цены 30 дн.",go:"В магазин →",cl:"Закрыть",ok:"Проверка",tm:"Условия ↗",sh:"Доставка и возврат ↗",vl:"До {d}",ad:"Адрес",em:"Почта",ph:"Телефон",hr:"Часы",lk:"Ссылка",rt:"Возврат",dt:"Проверка"}
 };
 const stxt=()=>S_TXT[curLg()]||S_TXT.sr;
-const payVis=pid=>{const e=oc[pid]||{};const l=loc(e.etiket,pid.toUpperCase());if(pid==="visa")return'<span class="pay-visa">VISA</span>';if(pid==="mastercard")return'<svg width="24" height="15" viewBox="0 0 28 18" fill="none"><circle cx="10.5" cy="9" r="7" fill="var(--pay-mc-red)"/><circle cx="17.5" cy="9" r="7" fill="var(--pay-mc-amber)"/><path d="M14 3.5a7 7 0 0 1 0 11 7 7 0 0 1 0-11Z" fill="var(--pay-mc-mid)"/></svg>';if(pid==="maestro")return'<svg width="24" height="15" viewBox="0 0 28 18" fill="none"><circle cx="10.5" cy="9" r="7" fill="var(--pay-mc-red)"/><circle cx="17.5" cy="9" r="7" fill="var(--pay-mae-blue)"/><path d="M14 3.5a7 7 0 0 1 0 11 7 7 0 0 1 0-11Z" fill="var(--pay-mae-mid)"/></svg>';if(pid==="amex")return'<span class="pay-amex">AMEX</span>';if(pid==="dinacard")return'<span class="pay-dina"><b>Dina</b>Card</span>';if(pid==="ips")return'<span class="pay-ips">IPS<b>QR</b></span>';if(pid==="paypal")return'<span class="pay-pp"><b>Pay</b><span>Pal</span></span>';if(pid==="applepay")return' Pay';if(pid==="googlepay")return'G Pay';if(pid==="pouzecem")return'💵 '+escH(l);if(pid==="racun")return'🏦 '+escH(l);if(pid==="rate")return'📆 '+escH(l);if(pid==="webkredit")return'⚡ '+escH(l);return escH(l);};
-let modal=null,st={sec:"",pay:""},retEl=null,prevOv="";
+const payVis=pid=>{const e=oc[pid]||{};const l=loc(e.etiket,pid.toUpperCase());if(pid==="visa")return'<span class="pay-visa">VISA</span>';if(pid==="mastercard")return'<svg width="24" height="15" viewBox="0 0 28 18" fill="none"><circle cx="10.5" cy="9" r="7" fill="var(--pay-mc-red)"/><circle cx="17.5" cy="9" r="7" fill="var(--pay-mc-amber)"/><path d="M14 3.5a7 7 0 0 1 0 11 7 7 0 0 1 0-11Z" fill="var(--pay-mc-mid)"/></svg>';if(pid==="maestro")return'<svg width="24" height="15" viewBox="0 0 28 18" fill="none"><circle cx="10.5" cy="9" r="7" fill="var(--pay-mc-red)"/><circle cx="17.5" cy="9" r="7" fill="var(--pay-mae-blue)"/><path d="M14 3.5a7 7 0 0 1 0 11 7 7 0 0 1 0-11Z" fill="var(--pay-mae-mid)"/></svg>';if(pid==="amex")return'<span class="pay-amex">AMEX</span>';if(pid==="dinacard")return'<span class="pay-dina"><b>Dina</b>Card</span>';if(pid==="ips")return'<span class="pay-ips">IPS<b>QR</b></span>';if(pid==="paypal")return'<span class="pay-pp"><b>Pay</b><span>Pal</span></span>';if(pid==="applepay")return'Apple Pay';if(pid==="googlepay")return'Google Pay';return escH(l);};
+let modal=null,st={sec:"pay",pay:""},retEl=null,prevOv="";
 const closeSd=()=>{if(!modal||modal.hidden)return;modal.hidden=true;modal.innerHTML="";D.body.style.overflow=prevOv;prevOv="";if(retEl&&retEl.focus){try{retEl.focus();}catch(_){}}retEl=null;};
 const drawSd=fSel=>{
 if(!modal)return;
@@ -107,23 +114,24 @@ const promos=(Array.isArray(sd.kampanyalar)?sd.kampanyalar:[]).filter(km=>{if(!k
 const kU=safeU(sd.kosullar_url),iU=safeU(sd.iade_url),mH=safeMail(sd.eposta),tH=safeTel(sd.telefon);
 const hasPr=promos.length>0||Boolean(taksit),hasPa=pays.length>0,hasInf=Boolean(sd.adres||mH||tH||sd.calisma_saati||kU||iU);
 const cats=[];
-if(hasPr)cats.push({id:"promos",ico:"🏷️",ttl:T.pr,sub:promos.slice(0,2).map(x=>x.etiket).join(" · ")});
-if(hasPa)cats.push({id:"pay",ico:"💳",ttl:T.pa,sub:String(pays.length)});
-if(hasInf)cats.push({id:"info",ico:"🏪",ttl:T.inf,sub:sd.domain||""});
-cats.push({id:"check",ico:"🛡️",ttl:T.ch,sub:sd.iade_gun?"✔ · "+sd.iade_gun+"d":"✔"});
-const grid='<div class="sd-cat-grid">'+cats.map((c,i)=>{const on=st.sec===c.id,fl=cats.length%2===1&&i===cats.length-1;return'<button type="button" class="sd-cat-tile'+(on?" active":"")+(fl?" is-full":"")+'" data-sdsec="'+c.id+'" aria-expanded="'+(on?"true":"false")+'"><div class="sd-cat-top"><span class="sd-cat-ico">'+c.ico+'</span><span class="sd-cat-bang">'+(on?"✕":"!")+'</span></div><div class="sd-cat-ttl">'+escH(c.ttl)+'</div>'+(c.sub?'<div class="sd-cat-sub">'+escH(c.sub)+'</div>':"")+'</button>';}).join("")+'</div>';
+if(hasPr)cats.push({id:"promos",ico:"%",ttl:T.pr,sub:promos.slice(0,2).map(x=>x.etiket).join(" · ")});
+if(hasPa)cats.push({id:"pay",ico:"PAY",ttl:T.pa,sub:String(pays.length)});
+if(hasInf)cats.push({id:"info",ico:"INFO",ttl:T.inf,sub:sd.domain||""});
+cats.push({id:"check",ico:"OK",ttl:T.ch,sub:sd.iade_gun?sd.iade_gun+" d":"OK"});
+if(st.sec&&!cats.some(c=>c.id===st.sec))st.sec="";
+const grid='<div class="sd-cat-grid">'+cats.map((c,i)=>{const on=st.sec===c.id,fl=cats.length%2===1&&i===cats.length-1;return'<button type="button" class="sd-cat-tile'+(on?" active":"")+(fl?" is-full":"")+'" data-sdsec="'+c.id+'" aria-expanded="'+(on?"true":"false")+'"><div class="sd-cat-top"><span class="sd-cat-ico">'+escH(c.ico)+'</span><span class="sd-cat-bang">'+(on?"✕":"i")+'</span></div><div class="sd-cat-ttl">'+escH(c.ttl)+'</div>'+(c.sub?'<div class="sd-cat-sub">'+escH(c.sub)+'</div>':"")+'</button>';}).join("")+'</div>';
 let pnl='<div class="sd-idle-hint">'+escH(T.ht)+'</div>';
 if(st.sec==="promos"&&hasPr){
-pnl='<div class="sd-detail-panel"><h4>'+escH(T.pr)+'</h4>'+promos.map(km=>{const ku=safeU(km.kaynak_url);const bt=km.bitis?'<span>'+escH(T.vl.replace("{d}",km.bitis))+'</span>':"";const lk=ku?'<a href="'+escH(ku)+'" target="_blank" rel="noopener">'+escH(T.tm)+'</a>':"";return'<div class="sd-promo-item"><strong>'+escH((km.emoji||"🏷️")+" "+loc(km.baslik,km.etiket))+'</strong><p>'+escH(loc(km.aciklama,""))+'</p>'+((bt||lk)?'<div class="sd-focus-meta">'+bt+lk+'</div>':"")+'</div>';}).join("")+(taksit?'<p style="margin:0;font-size:12px;color:var(--muted)">'+escH(taksit)+'</p>':"")+'</div>';
+pnl='<div class="sd-detail-panel"><h4>'+escH(T.pr)+'</h4>'+promos.map(km=>{const ku=safeU(km.kaynak_url);const bt=km.bitis?'<span>'+escH(T.vl.replace("{d}",km.bitis))+'</span>':"";const lk=ku?'<a href="'+escH(ku)+'" target="_blank" rel="noopener">'+escH(T.tm)+'</a>':"";return'<div class="sd-promo-item"><strong>'+escH(loc(km.baslik,km.etiket))+'</strong><p>'+escH(loc(km.aciklama,""))+'</p>'+((bt||lk)?'<div class="sd-focus-meta">'+bt+lk+'</div>':"")+'</div>';}).join("")+(taksit?'<p class="sd-inline-note">'+escH(taksit)+'</p>':"")+'</div>';
 }else if(st.sec==="pay"&&hasPa){
 const pe=st.pay&&oc[st.pay]?oc[st.pay]:null;
 const pNote=pe?'<div class="sd-pay-detail-note"><div class="sd-focus-head"><span class="sd-focus-pay-pill">'+payVis(st.pay)+'</span><strong>'+escH(loc(pe.etiket,st.pay))+'</strong></div><p>'+escH(loc(pe.aciklama,""))+'</p></div>':"";
-pnl='<div class="sd-detail-panel"><h4>'+escH(T.pa)+'</h4><div class="sd-pay-grid">'+pays.map(pid=>'<button type="button" class="sd-pay-card'+(st.pay===pid?" active":"")+'" data-sdp="'+escH(pid)+'" aria-pressed="'+(st.pay===pid?"true":"false")+'">'+payVis(pid)+'</button>').join("")+'</div>'+pNote+(taksit?'<p style="margin:0;font-size:12px;color:var(--muted)">'+escH(taksit)+'</p>':"")+'</div>';
+pnl='<div class="sd-detail-panel"><h4>'+escH(T.pa)+' ('+pays.length+')</h4><div class="sd-pay-grid">'+pays.map(pid=>'<button type="button" class="sd-pay-card'+(st.pay===pid?" active":"")+'" data-sdp="'+escH(pid)+'" aria-pressed="'+(st.pay===pid?"true":"false")+'">'+payVis(pid)+'</button>').join("")+'</div>'+pNote+(taksit?'<p class="sd-inline-note">'+escH(taksit)+'</p>':"")+'</div>';
 }else if(st.sec==="info"&&hasInf){
-const rows=[sd.adres?'<div class="sd-kv"><span>📍</span><span>'+escH(sd.adres)+'</span></div>':"",mH?'<div class="sd-kv"><span>✉️</span><a href="'+escH(mH)+'">'+escH(sd.eposta)+'</a></div>':"",tH?'<div class="sd-kv"><span>📞</span><a href="'+escH(tH)+'">'+escH(sd.telefon)+'</a></div>':"",sd.calisma_saati?'<div class="sd-kv"><span>🕒</span><span>'+escH(sd.calisma_saati)+'</span></div>':"",kU?'<div class="sd-kv"><span>🔗</span><a href="'+escH(kU)+'" target="_blank" rel="noopener">'+escH(T.tm)+'</a></div>':"",(iU&&iU!==kU)?'<div class="sd-kv"><span>↩</span><a href="'+escH(iU)+'" target="_blank" rel="noopener">'+escH(T.sh)+'</a></div>':""].filter(Boolean).join("");
+const rows=[sd.adres?'<div class="sd-kv"><span class="sd-kv-k">'+escH(T.ad)+'</span><span class="sd-kv-v">'+escH(sd.adres)+'</span></div>':"",mH?'<div class="sd-kv"><span class="sd-kv-k">'+escH(T.em)+'</span><span class="sd-kv-v"><a href="'+escH(mH)+'">'+escH(sd.eposta)+'</a></span></div>':"",tH?'<div class="sd-kv"><span class="sd-kv-k">'+escH(T.ph)+'</span><span class="sd-kv-v"><a href="'+escH(tH)+'">'+escH(sd.telefon)+'</a></span></div>':"",sd.calisma_saati?'<div class="sd-kv"><span class="sd-kv-k">'+escH(T.hr)+'</span><span class="sd-kv-v">'+escH(sd.calisma_saati)+'</span></div>':"",kU?'<div class="sd-kv"><span class="sd-kv-k">'+escH(T.lk)+'</span><span class="sd-kv-v"><a href="'+escH(kU)+'" target="_blank" rel="noopener">'+escH(T.tm)+'</a></span></div>':"",(iU&&iU!==kU)?'<div class="sd-kv"><span class="sd-kv-k">'+escH(T.rt)+'</span><span class="sd-kv-v"><a href="'+escH(iU)+'" target="_blank" rel="noopener">'+escH(T.sh)+'</a></span></div>':""].filter(Boolean).join("");
 pnl='<div class="sd-detail-panel"><h4>'+escH(T.inf)+'</h4><div class="sd-info-list">'+rows+'</div></div>';
 }else if(st.sec==="check"){
-const cRows=['<div class="sd-kv"><span>✔</span><span>'+escH(T.tr)+'</span></div>',sd.iade_gun?'<div class="sd-kv"><span>↩</span><span>'+escH(String(sd.iade_gun))+' d</span></div>':"",sd.kontrol_tarihi?'<div class="sd-kv"><span>🗓️</span><span>'+escH(sd.kontrol_tarihi)+'</span></div>':""].filter(Boolean).join("");
+const cRows=['<div class="sd-kv"><span class="sd-kv-k">Popustomat</span><span class="sd-kv-v">'+escH(T.tr)+'</span></div>',sd.iade_gun?'<div class="sd-kv"><span class="sd-kv-k">'+escH(T.rt)+'</span><span class="sd-kv-v">'+escH(String(sd.iade_gun))+' d</span></div>':"",sd.kontrol_tarihi?'<div class="sd-kv"><span class="sd-kv-k">'+escH(T.dt)+'</span><span class="sd-kv-v">'+escH(sd.kontrol_tarihi)+'</span></div>':""].filter(Boolean).join("");
 pnl='<div class="sd-detail-panel"><h4>'+escH(T.ch)+'</h4><div class="sd-info-list">'+cRows+'</div></div>';
 }
 const buyHref=buy?safeU(buy.getAttribute("href")):"";
@@ -136,7 +144,7 @@ modal.querySelectorAll("[data-sdp]").forEach(b=>b.addEventListener("click",()=>{
 const sg=modal.querySelector("#sd-go");if(sg)sg.addEventListener("click",()=>sendPing("satin_al"));
 if(fSel){const ft=modal.querySelector(fSel);if(ft&&ft.focus)ft.focus();}
 };
-const openSd=trEl=>{if(!modal){modal=D.createElement("div");modal.className="shop-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","sd-st-title");D.body.appendChild(modal);}retEl=trEl||D.activeElement;prevOv=D.body.style.overflow||"";D.body.style.overflow="hidden";st={sec:"",pay:""};modal.hidden=false;drawSd(".sd-close");};
+const openSd=trEl=>{if(!modal){modal=D.createElement("div");modal.className="shop-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","sd-st-title");D.body.appendChild(modal);}retEl=trEl||D.activeElement;prevOv=D.body.style.overflow||"";D.body.style.overflow="hidden";st={sec:Array.isArray(sd.odeme)&&sd.odeme.length?"pay":"",pay:""};modal.hidden=false;drawSd(".sd-close");};
 $$("[data-sd-open]").forEach(b=>b.addEventListener("click",()=>openSd(b)));
 D.addEventListener("keydown",e=>{if(!modal||modal.hidden)return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();closeSd();}},true);
 }
